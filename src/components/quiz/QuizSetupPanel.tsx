@@ -50,7 +50,9 @@ export function QuizSetupPanel({
               }
               className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
-              <option value="all">전체 단원 (Unit 01 ~ 05)</option>
+              <option value="all">
+                전체 단원 (Unit 01 ~ {String(TOPICS.length).padStart(2, '0')})
+              </option>
               {TOPICS.map((topic) => (
                 <option key={topic.id} value={topic.id}>
                   Unit {String(topic.order).padStart(2, '0')}. {topic.title}

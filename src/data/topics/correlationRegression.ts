@@ -74,6 +74,65 @@ export const correlationRegressionTopic: Topic = {
       '상관관계는 인과관계(Causation)를 의미하지 않으며, 교란변수(Confounder) 통제 없이는 인과적 해석이 불가능합니다.',
       'statsmodels `sm.OLS(y, X)`를 직접 사용할 때는 절편항이 자동 포함되지 않으므로 반드시 `sm.add_constant(X)`를 호출해야 합니다(반면 `ols("y ~ x", data)` formula API는 절편이 자동 포함됩니다).',
     ],
+    examTraps: [
+      {
+        id: 'trap-reg-add-constant',
+        title: '`sm.OLS(y, X)` 사용 시 절편(`add_constant`) 누락 함정',
+        trap: '`sm.OLS(y, X).fit()`을 호출하면 `ols("y ~ x", data)`처럼 절편(Intercept)이 자동으로 포함될 것이라 생각합니다.',
+        correction:
+          '행렬 기반 `sm.OLS(y, X)`는 상수항이 없으므로 반드시 `sm.add_constant(X)`를 추가해야 합니다. 누락 시 원점을 지나는 회귀가 적합되어 $R^2$와 계수가 왜곡됩니다.',
+      },
+      {
+        id: 'trap-reg-corr-nonlinear-causal',
+        title: '상관계수 $r \\approx 0$ 오해 및 상관=인과 착각',
+        trap: '피어슨 $r = 0.02$이면 두 변수 간 어떤 관계도 없으며, 반대로 $r = 0.90$이면 $X$가 $Y$의 원인이라고 결론짓습니다.',
+        correction:
+          '$r$은 **직선적 선형 관계**만 재므로 $Y = X^2$ 같은 비선형 관계에서도 $r \\approx 0$이 나옵니다. 또한 높은 상관은 교란변수(Confounder)에 의한 허위 상관일 수 있어 인과관계를 증명하지 않습니다.',
+      },
+      {
+        id: 'trap-reg-r2-inflation',
+        title: '변수 추가 시 $R^2$ 상승을 모형 개선으로 착각',
+        trap: '독립변수를 5개에서 10개로 늘렸더니 $R^2$가 $0.78 \\rightarrow 0.80$으로 올랐으므로 무조건 더 좋은 모형이라 판단합니다.',
+        correction:
+          '무의미한 변수를 넣어도 $R^2$는 절대 감소하지 않습니다. 모형 비교 시에는 자유도 패널티가 반영된 **Adj. $R^2$** 상승 여부와 **AIC/BIC** 감소 여부를 확인해야 합니다.',
+      },
+      {
+        id: 'trap-reg-vif-fstat',
+        title: '다중공선성 존재 시 $R^2$·$F$-검정과 개별 $t$-검정의 괴리',
+        trap: '다중공선성($\\text{VIF} \\ge 10$)이 심하면 모형 전체 $R^2$와 $F$-통계량도 0에 가깝게 무너진다고 생각합니다.',
+        correction:
+          '다중공선성은 예측력($R^2$)이나 전체 $F$-검정은 높게 유지되면서도 개별 회귀계수의 **표준오차(std err)**만 크게 부풀려 `P>|t|`가 유의하지 않게 나오거나 계수 부호가 뒤집히는 현상을 일으킵니다.',
+      },
+    ],
+    nuanceComparisons: [
+      {
+        id: 'nuance-reg-pearson-spearman',
+        leftLabel: 'Pearson 상관계수 ($r$)',
+        rightLabel: 'Spearman 순위상관계수 ($\\rho_s$)',
+        difference:
+          'Pearson $r$은 원자료 값으로 **직선적 선형성**을 측정해 이상치에 민감하지만, Spearman $\\rho_s$는 순위(Rank)로 **단조(Monotonic) 관계**를 측정해 이상치에 강건합니다.',
+        whenToUse:
+          '정규성·선형성이 성립하는 연속형 변수는 Pearson을, 순위 척도·비선형 단조 관계·극단적 이상치가 있을 때는 Spearman을 사용합니다.',
+      },
+      {
+        id: 'nuance-reg-r2-adjr2',
+        leftLabel: '결정계수 ($R^2$)',
+        rightLabel: '수정 결정계수 (Adj. $R^2$)',
+        difference:
+          '$R^2 = 1 - \\text{SSE}/\\text{SST}$는 설명변수가 늘어날수록 비감소하지만, $\\text{Adj. } R^2$는 독립변수 개수 $p$에 대한 자유도 패널티를 부여해 불필요한 변수 추가 시 하락할 수 있습니다.',
+        whenToUse:
+          '단일 모형의 설명 비율 설명에는 $R^2$를, 독립변수 개수가 다른 여러 다중회귀 모형을 비교할 때는 Adj. $R^2$(및 AIC/BIC)를 사용합니다.',
+      },
+      {
+        id: 'nuance-reg-sm-api',
+        leftLabel: '`sm.OLS(y, X)` (배열 API)',
+        rightLabel: "`ols('y ~ x1 + x2', data)` (Formula API)",
+        difference:
+          '`sm.OLS`는 절편항을 직접 `sm.add_constant(X)`로 넣어야 하고 범주형 더미 인코딩도 수동 처리하지만, Formula API는 절편과 `C(var)` 더미 인코딩을 자동 생성합니다.',
+        whenToUse:
+          '시험에서 DataFrame 컬럼명 기반 회귀식과 범주형 교호작용을 다룰 때는 Formula API(`ols`)가 실수를 줄여 줍니다.',
+      },
+    ],
   },
   python: {
     snippets: [

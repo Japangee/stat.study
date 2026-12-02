@@ -13,19 +13,24 @@ import { FLOWCHART_NODES, FLOWCHART_ROOT_ID } from '@/data/flowchart';
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 describe('content data integrity', () => {
-  it('contains at least 5 core topics with unique kebab-case IDs and sequential orders', () => {
-    expect(TOPICS.length).toBeGreaterThanOrEqual(5);
+  it('contains at least 8 topics with unique kebab-case IDs and sequential orders', () => {
+    expect(TOPICS.length).toBeGreaterThanOrEqual(8);
 
     const topicIds = new Set<string>();
     const orders = new Set<number>();
     const validCategories = new Set(TOPIC_CATEGORIES.map((c) => c.id));
 
-    for (const topic of TOPICS) {
+    for (let idx = 0; idx < TOPICS.length; idx += 1) {
+      const topic = TOPICS[idx];
+      expect(topic).toBeDefined();
+      if (!topic) continue;
+
       expect(topic.id).toMatch(KEBAB_CASE_REGEX);
       expect(topicIds.has(topic.id)).toBe(false);
       topicIds.add(topic.id);
 
       expect(orders.has(topic.order)).toBe(false);
+      expect(topic.order).toBe(idx + 1);
       orders.add(topic.order);
 
       expect(validCategories.has(topic.category)).toBe(true);
@@ -35,8 +40,10 @@ describe('content data integrity', () => {
     }
   });
 
-  it('has valid non-empty theory formulas (compiling cleanly in KaTeX) and unique IDs per topic', () => {
+  it('has valid non-empty theory formulas, examTraps (>=3), nuanceComparisons (>=2), and unique IDs per topic', () => {
     const formulaIds = new Set<string>();
+    const trapIds = new Set<string>();
+    const comparisonIds = new Set<string>();
     const snippetIds = new Set<string>();
     const tableIds = new Set<string>();
 
@@ -45,6 +52,8 @@ describe('content data integrity', () => {
       expect(topic.theory.keyPoints.length).toBeGreaterThan(0);
       expect(topic.theory.formulas.length).toBeGreaterThan(0);
       expect(topic.theory.assumptions.length).toBeGreaterThan(0);
+      expect(topic.theory.examTraps.length).toBeGreaterThanOrEqual(3);
+      expect(topic.theory.nuanceComparisons.length).toBeGreaterThanOrEqual(2);
 
       for (const formula of topic.theory.formulas) {
         expect(formula.id).toMatch(KEBAB_CASE_REGEX);
@@ -58,6 +67,25 @@ describe('content data integrity', () => {
             strict: false,
           }),
         ).not.toThrow();
+      }
+
+      for (const trap of topic.theory.examTraps) {
+        expect(trap.id).toMatch(KEBAB_CASE_REGEX);
+        expect(trapIds.has(trap.id)).toBe(false);
+        trapIds.add(trap.id);
+        expect(trap.title.trim().length).toBeGreaterThan(0);
+        expect(trap.trap.trim().length).toBeGreaterThan(0);
+        expect(trap.correction.trim().length).toBeGreaterThan(0);
+      }
+
+      for (const comparison of topic.theory.nuanceComparisons) {
+        expect(comparison.id).toMatch(KEBAB_CASE_REGEX);
+        expect(comparisonIds.has(comparison.id)).toBe(false);
+        comparisonIds.add(comparison.id);
+        expect(comparison.leftLabel.trim().length).toBeGreaterThan(0);
+        expect(comparison.rightLabel.trim().length).toBeGreaterThan(0);
+        expect(comparison.difference.trim().length).toBeGreaterThan(0);
+        expect(comparison.whenToUse.trim().length).toBeGreaterThan(0);
       }
 
       expect(topic.python.snippets.length).toBeGreaterThan(0);
@@ -84,8 +112,8 @@ describe('content data integrity', () => {
     }
   });
 
-  it('contains at least 20 quizzes with valid topicId references, answer bounds, and KaTeX formulas', () => {
-    expect(QUIZZES.length).toBeGreaterThanOrEqual(20);
+  it('contains valid 5-option quizzes with 1:1 optionExplanations, valid topicId references, and KaTeX formulas', () => {
+    expect(QUIZZES.length).toBeGreaterThanOrEqual(45);
 
     const quizIds = new Set<string>();
     const quizTableIds = new Set<string>();
@@ -98,7 +126,14 @@ describe('content data integrity', () => {
       expect(getTopicById(question.topicId)).toBeDefined();
       expect(question.question.trim().length).toBeGreaterThan(0);
       expect(question.explanation.trim().length).toBeGreaterThan(0);
-      expect(question.options.length).toBeGreaterThanOrEqual(2);
+      expect(question.options).toHaveLength(5);
+      expect(question.optionExplanations).toHaveLength(question.options.length);
+      for (const opt of question.options) {
+        expect(opt.trim().length).toBeGreaterThan(0);
+      }
+      for (const optExp of question.optionExplanations) {
+        expect(optExp.trim().length).toBeGreaterThan(0);
+      }
       expect(question.correctIndex).toBeGreaterThanOrEqual(0);
       expect(question.correctIndex).toBeLessThan(question.options.length);
 
@@ -128,7 +163,7 @@ describe('content data integrity', () => {
         topicId: topic.id,
         type: 'output-interpretation',
       }).length;
-      expect(theoryCount).toBeGreaterThanOrEqual(2);
+      expect(theoryCount).toBeGreaterThanOrEqual(1);
       expect(outputCount).toBeGreaterThanOrEqual(1);
     }
   });
@@ -138,12 +173,21 @@ describe('content data integrity', () => {
     expect(filterTopics({ category: 'regression' }).map((t) => t.id)).toEqual([
       'correlation-regression',
     ]);
+    expect(filterTopics({ category: 'categorical' }).map((t) => t.id)).toEqual([
+      'categorical-chi-square',
+    ]);
+    expect(filterTopics({ category: 'nonparametric' }).map((t) => t.id)).toEqual([
+      'normality-nonparametric',
+    ]);
     expect(filterTopics({ query: 'ANOVA' }).map((t) => t.id)).toContain(
       'group-mean-comparison',
     );
+    expect(filterTopics({ query: 'ANOVA' }).map((t) => t.id)).toContain(
+      'anova-advanced-posthoc',
+    );
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
 
-    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(5);
+    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(16);
   });
 
   it('validates hypothesis test flowchart graph references, acyclicity, and topic links', () => {

@@ -1,6 +1,8 @@
 export type {
+  ExamTrap,
   FormulaItem,
   FormulaVariable,
+  NuanceComparison,
   PythonLibrary,
   PythonSnippet,
   QuizDifficulty,

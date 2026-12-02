@@ -11,6 +11,7 @@ import {
 import { CodeBlock } from '@/components/common/CodeBlock';
 import { MathBlock, MathText } from '@/components/common/MathBlock';
 import { useTheme } from '@/context/ThemeContext';
+import { QUIZZES, TOPICS } from '@/data';
 import { CURRENT_SCHEMA_VERSION, STORAGE_KEY } from '@/utils/storage';
 
 const NORMAL_PDF_LATEX = String.raw`f(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)`;
@@ -38,14 +39,14 @@ const SECTION_CARDS: SectionCard[] = [
     to: '/wiki',
     title: '개념·수식 위키 & Python 치트시트',
     subtitle: '핵심 이론, 수식 정리, scipy·statsmodels 결과표 해석 포인트',
-    phase: '5개 단원 수록',
+    phase: `${TOPICS.length}개 단원 수록`,
     icon: BookOpen,
   },
   {
     to: '/quiz',
     title: '실전 퀴즈 & 오답노트',
     subtitle: '이론 객관식 및 결과표 해석 문제 풀이, localStorage JSON 백업',
-    phase: '22문항 · 오답노트',
+    phase: `${QUIZZES.length}문항 · 오답노트`,
     icon: ClipboardCheck,
   },
   {

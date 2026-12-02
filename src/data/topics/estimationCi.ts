@@ -50,6 +50,65 @@ export const estimationCiTopic: Topic = {
       '신뢰수준(예: 95% → 99%)을 높이면 임계값이 커져 신뢰구간의 폭이 넓어집니다(정확도와 정밀도의 트레이드오프).',
       'scipy.stats.t.interval(confidence, df, loc, scale)에서 scale 파라미터에는 표준편차 s가 아니라 반드시 표준오차 SE = s / sqrt(n)를 전달해야 합니다.',
     ],
+    examTraps: [
+      {
+        id: 'trap-est-scale-se',
+        title: '`t.interval`의 `scale` 인자에 표준편차 `s` 입력 실수',
+        trap: '`stats.t.interval(0.95, df=n-1, loc=mean, scale=np.std(x, ddof=1))`처럼 표본표준편차 $s$를 그대로 넣습니다.',
+        correction:
+          '신뢰구간의 `scale`은 개별 관측치의 표준편차 $s$가 아니라 **표본평균의 표준오차** $\\text{SE} = s / \\sqrt{n}$ (`stats.sem(x)`)을 전달해야 합니다.',
+      },
+      {
+        id: 'trap-est-ci-prob',
+        title: '95% 신뢰구간의 빈도주의 해석 오류',
+        trap: '계산된 95% 신뢰구간 $[49.87, 51.85]$에 대해 "모평균 $\\mu$가 이 구간 안에 존재할 확률이 95%다"라고 해석합니다.',
+        correction:
+          '모수 $\\mu$는 고정된 상수이므로 이미 구해진 특정 구간에 대해 확률을 말할 수 없고, "동일 방식으로 반복 표집해 만든 구간 중 약 95%가 참 모수를 포함한다"가 맞습니다.',
+      },
+      {
+        id: 'trap-est-sample-ceil',
+        title: '최소 표본 크기 계산 시 반올림(`round`) 함정',
+        trap: '$n \\ge 96.04$가 나오면 가장 가까운 정수인 $96$명으로 반올림합니다.',
+        correction:
+          '허용 오차한계 $E$ **이하** 조건을 만족하려면 $96$명은 부족하므로 항상 **올림**(`math.ceil`)하여 $97$명 이상을 확보해야 합니다.',
+      },
+      {
+        id: 'trap-est-clt-raw',
+        title: '중심극한정리(CLT) 대상 착각',
+        trap: '표본 크기 $n \\ge 30$이면 표본 내 개별 데이터 분포 자체가 정규분포로 변한다고 생각합니다.',
+        correction:
+          '중심극한정리는 개별 데이터가 아니라 **표본평균($\\bar{X}$)의 표집분포**가 대표본에서 정규분포에 근사한다는 정리입니다.',
+      },
+    ],
+    nuanceComparisons: [
+      {
+        id: 'nuance-est-sd-se',
+        leftLabel: '표준편차 (SD, $s$)',
+        rightLabel: '표준오차 (SE, $s / \\sqrt{n}$)',
+        difference:
+          '표준편차는 모집단·표본 내 **개별 관측치들이 평균으로부터 흩어진 정도**이고, 표준오차는 **표본평균 추정치의 변동성**입니다.',
+        whenToUse:
+          '데이터의 자연스러운 산포를 설명할 때는 SD를, 모평균 추정의 정밀도·신뢰구간·가설검정 분모를 계산할 때는 SE를 사용합니다.',
+      },
+      {
+        id: 'nuance-est-t-z',
+        leftLabel: '$t$-분포 신뢰구간 ($\\sigma$ 미지)',
+        rightLabel: '$Z$-분포 신뢰구간 ($\\sigma$ 기지)',
+        difference:
+          '$\\sigma$를 몰라 표본표준편차 $s$로 대체하면 추가 불확실성 때문에 꼬리가 두꺼운 $t(df=n-1)$ 분포를 쓰며, $n$이 커질수록 $Z$에 수렴합니다.',
+        whenToUse:
+          '모표준편차가 문제에서 명확히 주어진 경우에만 $Z$-임계값을 사용하고, 표본에서 $s$를 추정한 실무/시험 상황에서는 $t$-분포를 사용합니다.',
+      },
+      {
+        id: 'nuance-est-wald-wilson',
+        leftLabel: 'Wald 모비율 구간 (`normal`)',
+        rightLabel: 'Wilson 모비율 구간 (`wilson`)',
+        difference:
+          'Wald 구간은 단순 정규근사라 소표본이나 $\\hat{p}$가 0 또는 1에 가까울 때 0~1 범위를 벗어나거나 포함률이 떨어지지만, Wilson 구간은 소표본에서도 안정적입니다.',
+        whenToUse:
+          '$n\\hat{p} \\ge 5$ 및 $n(1-\\hat{p}) \\ge 5$를 충분히 넘기면 두 구간이 유사하나, 경계 조건이거나 소표본이면 `method="wilson"`을 권장합니다.',
+      },
+    ],
   },
   python: {
     snippets: [

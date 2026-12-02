@@ -43,6 +43,65 @@ export const hypothesisTestingTopic: Topic = {
       'p-value가 매우 작더라도(통계적 유의성) 표본 크기가 매우 크면 실질적 의미가 없는 차이일 수 있으므로 효과크기(Cohen’s d 등)와 신뢰구간을 함께 확인해야 합니다.',
       '"H₀를 기각할 수 없다"는 결론은 "H₀가 참임을 증명했다"는 뜻이 아니라, H₀를 기각할 충분한 증거가 부족하다는 의미입니다.',
     ],
+    examTraps: [
+      {
+        id: 'trap-hyp-pvalue-prob',
+        title: 'p-value를 귀무가설이 참일 확률로 오해',
+        trap: '$p = 0.03$이면 "귀무가설 $H_0$가 참일 확률이 3%이고 대립가설 $H_1$이 참일 확률이 97%다"라고 해석합니다.',
+        correction:
+          '$p$-value는 $P(H_0 \\mid \\text{data})$가 아니라, **$H_0$가 참이라는 전제하에** 현재 표본 이상으로 극단적인 통계량이 관측될 조건부 확률 $P(\\text{data} \\mid H_0)$입니다.',
+      },
+      {
+        id: 'trap-hyp-fail-to-reject',
+        title: '기각 불가($p \\ge \\alpha$)를 $H_0$ 증명으로 해석',
+        trap: '$p = 0.18 > 0.05$가 나오면 "두 집단의 모평균이 완전히 같다는 사실이 증명되었다"고 결론 내립니다.',
+        correction:
+          '"$H_0$를 기각할 충분한 통계적 증거가 부족하다"는 의미일 뿐, $H_0$가 참임을 입증한 것은 아닙니다(표본 수 부족에 의한 2종 오류 가능).',
+      },
+      {
+        id: 'trap-hyp-large-n',
+        title: '초대형 표본에서의 통계적 유의성 vs 실질적 유의성 혼동',
+        trap: '표본 수가 $n = 100,000$일 때 $p = 0.0001$이 나왔으므로 효과도 매우 크다고 판단합니다.',
+        correction:
+          '표본 크기가 매우 크면 표준오차가 $0$에 가까워져 실질적으로 무의미한 $0.1$점 차이도 $p < 0.001$이 될 수 있습니다. 반드시 **효과크기(Cohen’s $d$)**와 신뢰구간을 함께 봐야 합니다.',
+      },
+      {
+        id: 'trap-hyp-phacking-tail',
+        title: '데이터 확인 후 단측검정 전환 함정',
+        trap: '양측검정에서 $p = 0.08$이 나오자 표본평균 방향을 보고 사후에 단측검정으로 바꿔 $p = 0.04 < 0.05$로 기각합니다.',
+        correction:
+          '검정 방향은 데이터 탐색 전 연구 가설 단계에서 확정해야 하며, 사후 변경 시 실제 제1종 오류율이 $\\alpha$의 2배까지 팽창하는 p-hacking에 해당합니다.',
+      },
+    ],
+    nuanceComparisons: [
+      {
+        id: 'nuance-hyp-type1-type2',
+        leftLabel: '제1종 오류 ($\\alpha$, False Positive)',
+        rightLabel: '제2종 오류 ($\\beta$, False Negative)',
+        difference:
+          '제1종 오류는 실제 효과가 없는데($H_0$ 참) 있다고 기각하는 오류이고, 제2종 오류는 실제 효과가 있는데($H_1$ 참) 놓치는 오류입니다. 고정된 $n$에서는 서로 트레이드오프 관계입니다.',
+        whenToUse:
+          '오탐 비용이 치명적일 때(신약 승인, 무죄 추정)는 $\\alpha$를 엄격히 낮추고, 미탐 비용이 클 때(질병 선별검사)는 $\\beta$를 줄여 검정력($1-\\beta$)을 높입니다.',
+      },
+      {
+        id: 'nuance-hyp-two-one-tail',
+        leftLabel: '양측검정 (Two-sided, $H_1: \\mu \\ne \\mu_0$)',
+        rightLabel: '단측검정 (One-sided, $H_1: \\mu > \\mu_0$)',
+        difference:
+          '동일한 극단치에서 양측검정 $p$-value는 단측검정의 2배이며, 단측검정은 한쪽 꼬리에 $\\alpha$를 집중하므로 해당 방향 검정력이 더 높습니다.',
+        whenToUse:
+          '사전에 방향을 확신할 수 없는 일반적 분석은 양측검정을 기본으로 사용하고, 이론적·업무적으로 한쪽 방향 변화만 의미 있을 때만 사전 지정하여 단측검정을 씁니다.',
+      },
+      {
+        id: 'nuance-hyp-stat-practical',
+        leftLabel: '통계적 유의성 ($p$-value)',
+        rightLabel: '실질적 유의성 (Effect Size, Cohen’s $d$)',
+        difference:
+          '$p$-value는 표본 크기 $n$에 크게 의존하지만, 효과크기 $d = (\\bar{x}_1 - \\bar{x}_2)/s_p$는 표본 크기에 독립적인 순수 차이의 크기입니다.',
+        whenToUse:
+          '가설 기각 여부는 $p$-value로 판정하되, 의사결정 가치 판단은 효과크기와 신뢰구간으로 내립니다.',
+      },
+    ],
   },
   python: {
     snippets: [
