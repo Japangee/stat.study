@@ -1,4 +1,9 @@
-import type { QuizQuestion, Topic, TopicCategory } from '@/types/content';
+import type { QuizQuestion, QuizQuestionType, Topic, TopicCategory } from '@/types/content';
+import { comparisonQuizzes } from './quizzes/comparisonQuizzes';
+import { descriptiveQuizzes } from './quizzes/descriptiveQuizzes';
+import { estimationQuizzes } from './quizzes/estimationQuizzes';
+import { hypothesisQuizzes } from './quizzes/hypothesisQuizzes';
+import { regressionQuizzes } from './quizzes/regressionQuizzes';
 import { correlationRegressionTopic } from './topics/correlationRegression';
 import { descriptiveStatsTopic } from './topics/descriptiveStats';
 import { estimationCiTopic } from './topics/estimationCi';
@@ -53,8 +58,13 @@ export const TOPICS: Topic[] = [
   correlationRegressionTopic,
 ].sort((a, b) => a.order - b.order);
 
-// Phase 3에서 퀴즈 문항이 추가될 정적 레지스트리
-export const QUIZZES: QuizQuestion[] = [];
+export const QUIZZES: QuizQuestion[] = [
+  ...descriptiveQuizzes,
+  ...estimationQuizzes,
+  ...hypothesisQuizzes,
+  ...comparisonQuizzes,
+  ...regressionQuizzes,
+];
 
 export function getTopicById(topicId: string): Topic | undefined {
   return TOPICS.find((topic) => topic.id === topicId);
@@ -91,5 +101,36 @@ export function filterTopics({ query = '', category = 'all' }: TopicFilterOption
     ];
 
     return searchableFields.some((field) => field.toLowerCase().includes(normalizedQuery));
+  });
+}
+
+export function getQuizById(quizId: string): QuizQuestion | undefined {
+  return QUIZZES.find((question) => question.id === quizId);
+}
+
+export interface QuizFilterOptions {
+  topicId?: string | 'all';
+  type?: QuizQuestionType | 'all';
+  ids?: string[];
+}
+
+export function filterQuizzes({
+  topicId = 'all',
+  type = 'all',
+  ids,
+}: QuizFilterOptions): QuizQuestion[] {
+  const idSet = ids ? new Set(ids) : null;
+
+  return QUIZZES.filter((question) => {
+    if (idSet && !idSet.has(question.id)) {
+      return false;
+    }
+    if (topicId !== 'all' && question.topicId !== topicId) {
+      return false;
+    }
+    if (type !== 'all' && question.type !== type) {
+      return false;
+    }
+    return true;
   });
 }

@@ -4,10 +4,15 @@ import type { ResultTableExample } from '@/types/content';
 
 interface OutputTableProps {
   example: ResultTableExample;
+  hideInterpretation?: boolean;
   className?: string;
 }
 
-export function OutputTable({ example, className = '' }: OutputTableProps) {
+export function OutputTable({
+  example,
+  hideInterpretation = false,
+  className = '',
+}: OutputTableProps) {
   const [showRaw, setShowRaw] = useState(false);
 
   return (
@@ -96,20 +101,22 @@ export function OutputTable({ example, className = '' }: OutputTableProps) {
         </div>
       )}
 
-      <div className="border-t border-slate-200 bg-sky-50/50 px-4 py-3.5 dark:border-slate-800 dark:bg-sky-950/20">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-800 dark:text-sky-300">
-          <Lightbulb className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>결과표 해석 포인트 (Interpretation Points)</span>
+      {!hideInterpretation && example.interpretationPoints.length > 0 && (
+        <div className="border-t border-slate-200 bg-sky-50/50 px-4 py-3.5 dark:border-slate-800 dark:bg-sky-950/20">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-800 dark:text-sky-300">
+            <Lightbulb className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>결과표 해석 포인트 (Interpretation Points)</span>
+          </div>
+          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm dark:text-slate-300">
+            {example.interpretationPoints.map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm dark:text-slate-300">
-          {example.interpretationPoints.map((point) => (
-            <li key={point} className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      )}
     </article>
   );
 }
