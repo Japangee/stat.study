@@ -38,7 +38,7 @@ const SECTION_CARDS: SectionCard[] = [
     to: '/wiki',
     title: '개념·수식 위키 & Python 치트시트',
     subtitle: '핵심 이론, 수식 정리, scipy·statsmodels 결과표 해석 포인트',
-    phase: 'Phase 2 예정',
+    phase: '5개 단원 수록',
     icon: BookOpen,
   },
   {
