@@ -52,7 +52,7 @@ const SECTION_CARDS: SectionCard[] = [
     to: '/simulator',
     title: '인터랙티브 통계 시뮬레이터',
     subtitle: 'Z·t·χ²·F 분포 기각역/p-value 시각화 및 가설검정 선택 트리',
-    phase: 'Phase 4 예정',
+    phase: '분포 SVG · 검정 트리',
     icon: Activity,
   },
 ];

@@ -8,6 +8,7 @@ import {
   filterTopics,
   getTopicById,
 } from '@/data';
+import { FLOWCHART_NODES, FLOWCHART_ROOT_ID } from '@/data/flowchart';
 
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -143,5 +144,47 @@ describe('content data integrity', () => {
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
 
     expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('validates hypothesis test flowchart graph references, acyclicity, and topic links', () => {
+    expect(FLOWCHART_NODES[FLOWCHART_ROOT_ID]).toBeDefined();
+
+    for (const [key, node] of Object.entries(FLOWCHART_NODES)) {
+      expect(key).toBe(node.id);
+      expect(node.id).toMatch(KEBAB_CASE_REGEX);
+
+      if (node.kind === 'question') {
+        expect(node.choices.length).toBeGreaterThanOrEqual(2);
+        for (const choice of node.choices) {
+          expect(FLOWCHART_NODES[choice.nextNodeId]).toBeDefined();
+        }
+      } else {
+        expect(node.pythonCode.trim().length).toBeGreaterThan(0);
+        if (node.relatedTopicId) {
+          expect(getTopicById(node.relatedTopicId)).toBeDefined();
+        }
+      }
+    }
+
+    // Ensure DFS from root has no cycles and reaches all nodes
+    const visited = new Set<string>();
+    const stack = new Set<string>();
+
+    const dfs = (nodeId: string) => {
+      expect(stack.has(nodeId)).toBe(false);
+      if (visited.has(nodeId)) return;
+      visited.add(nodeId);
+      stack.add(nodeId);
+      const node = FLOWCHART_NODES[nodeId];
+      if (node?.kind === 'question') {
+        for (const choice of node.choices) {
+          dfs(choice.nextNodeId);
+        }
+      }
+      stack.delete(nodeId);
+    };
+
+    dfs(FLOWCHART_ROOT_ID);
+    expect(visited.size).toBe(Object.keys(FLOWCHART_NODES).length);
   });
 });
