@@ -1,0 +1,27 @@
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Layout } from '@/components/layout/Layout';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { HomePage } from '@/pages/HomePage';
+import { QuizPage } from '@/pages/QuizPage';
+import { SimulatorPage } from '@/pages/SimulatorPage';
+import { WikiPage } from '@/pages/WikiPage';
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <HashRouter>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/wiki" element={<WikiPage />} />
+            <Route path="/quiz" element={<QuizPage />} />
+            <Route path="/simulator" element={<SimulatorPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      </HashRouter>
+    </ThemeProvider>
+  );
+}
+
+export default App;
