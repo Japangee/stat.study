@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { HomePage } from '@/pages/HomePage';
 import { QuizPage } from '@/pages/QuizPage';
 import { SimulatorPage } from '@/pages/SimulatorPage';
+import { TopicDetailPage } from '@/pages/TopicDetailPage';
 import { WikiPage } from '@/pages/WikiPage';
 
 export function App() {
@@ -14,6 +15,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/wiki" element={<WikiPage />} />
+            <Route path="/wiki/:topicId" element={<TopicDetailPage />} />
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="/simulator" element={<SimulatorPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
