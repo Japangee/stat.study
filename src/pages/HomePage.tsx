@@ -45,7 +45,7 @@ const SECTION_CARDS: SectionCard[] = [
     to: '/quiz',
     title: '실전 퀴즈 & 오답노트',
     subtitle: '이론 객관식 및 결과표 해석 문제 풀이, localStorage JSON 백업',
-    phase: 'Phase 3 예정',
+    phase: '22문항 · 오답노트',
     icon: ClipboardCheck,
   },
   {

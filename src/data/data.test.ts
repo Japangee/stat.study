@@ -1,6 +1,13 @@
 import katex from 'katex';
 import { describe, expect, it } from 'vitest';
-import { QUIZZES, TOPICS, TOPIC_CATEGORIES, filterTopics, getTopicById } from '@/data';
+import {
+  QUIZZES,
+  TOPICS,
+  TOPIC_CATEGORIES,
+  filterQuizzes,
+  filterTopics,
+  getTopicById,
+} from '@/data';
 
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -76,8 +83,11 @@ describe('content data integrity', () => {
     }
   });
 
-  it('validates quiz references and answer index bounds', () => {
+  it('contains at least 20 quizzes with valid topicId references, answer bounds, and KaTeX formulas', () => {
+    expect(QUIZZES.length).toBeGreaterThanOrEqual(20);
+
     const quizIds = new Set<string>();
+    const quizTableIds = new Set<string>();
 
     for (const question of QUIZZES) {
       expect(question.id).toMatch(KEBAB_CASE_REGEX);
@@ -85,13 +95,44 @@ describe('content data integrity', () => {
       quizIds.add(question.id);
 
       expect(getTopicById(question.topicId)).toBeDefined();
+      expect(question.question.trim().length).toBeGreaterThan(0);
+      expect(question.explanation.trim().length).toBeGreaterThan(0);
       expect(question.options.length).toBeGreaterThanOrEqual(2);
       expect(question.correctIndex).toBeGreaterThanOrEqual(0);
       expect(question.correctIndex).toBeLessThan(question.options.length);
+
+      if (question.formulaLatex) {
+        expect(() =>
+          katex.renderToString(question.formulaLatex as string, {
+            displayMode: true,
+            throwOnError: true,
+            strict: false,
+          }),
+        ).not.toThrow();
+      }
+
+      if (question.resultTable) {
+        expect(question.resultTable.id).toMatch(KEBAB_CASE_REGEX);
+        expect(quizTableIds.has(question.resultTable.id)).toBe(false);
+        quizTableIds.add(question.resultTable.id);
+        for (const row of question.resultTable.rows) {
+          expect(row.length).toBe(question.resultTable.columns.length);
+        }
+      }
+    }
+
+    for (const topic of TOPICS) {
+      const theoryCount = filterQuizzes({ topicId: topic.id, type: 'theory' }).length;
+      const outputCount = filterQuizzes({
+        topicId: topic.id,
+        type: 'output-interpretation',
+      }).length;
+      expect(theoryCount).toBeGreaterThanOrEqual(2);
+      expect(outputCount).toBeGreaterThanOrEqual(1);
     }
   });
 
-  it('supports category and keyword topic filtering', () => {
+  it('supports category and keyword topic filtering and quiz filtering', () => {
     expect(filterTopics({ category: 'all' })).toHaveLength(TOPICS.length);
     expect(filterTopics({ category: 'regression' }).map((t) => t.id)).toEqual([
       'correlation-regression',
@@ -100,5 +141,7 @@ describe('content data integrity', () => {
       'group-mean-comparison',
     );
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
+
+    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(5);
   });
 });
