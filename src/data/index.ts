@@ -13,9 +13,12 @@ import { comparisonQuizzes } from './quizzes/comparisonQuizzes';
 import { descriptiveQuizzes } from './quizzes/descriptiveQuizzes';
 import { estimationQuizzes } from './quizzes/estimationQuizzes';
 import { hypothesisQuizzes } from './quizzes/hypothesisQuizzes';
+import { javaCollectionsQuizzes } from './quizzes/javaCollectionsQuizzes';
 import { javaExceptionQuizzes } from './quizzes/javaExceptionQuizzes';
+import { javaGenericsQuizzes } from './quizzes/javaGenericsQuizzes';
 import { javaMemoryQuizzes } from './quizzes/javaMemoryQuizzes';
 import { javaOopQuizzes } from './quizzes/javaOopQuizzes';
+import { javaStreamQuizzes } from './quizzes/javaStreamQuizzes';
 import { logisticQuizzes } from './quizzes/logisticQuizzes';
 import { multivariateQuizzes } from './quizzes/multivariateQuizzes';
 import { nonparametricQuizzes } from './quizzes/nonparametricQuizzes';
@@ -32,7 +35,10 @@ import { descriptiveStatsTopic } from './topics/descriptiveStats';
 import { estimationCiTopic } from './topics/estimationCi';
 import { groupMeanComparisonTopic } from './topics/groupMeanComparison';
 import { hypothesisTestingTopic } from './topics/hypothesisTesting';
+import { javaCollectionsHashMapTopic } from './topics/javaCollectionsHashMap';
 import { javaExceptionsResourcesTopic } from './topics/javaExceptionsResources';
+import { javaGenericsErasureTopic } from './topics/javaGenericsErasure';
+import { javaLambdaStreamTopic } from './topics/javaLambdaStream';
 import { javaOopModern17Topic } from './topics/javaOopModern17';
 import { javaTypesMemoryTopic } from './topics/javaTypesMemory';
 import { logisticRegressionTopic } from './topics/logisticRegression';
@@ -157,6 +163,27 @@ export const TOPIC_CATEGORIES: TopicCategoryMeta[] = [
     labelEn: 'Exceptions & Resources',
     description: 'Checked/Unchecked, try-with-resources, Suppressed',
   },
+  {
+    id: 'java-collections',
+    subject: 'java',
+    label: 'Java 컬렉션·HashMap',
+    labelEn: 'Collections & HashMap',
+    description: 'ArrayList, HashMap 충돌·트리화, equals/hashCode',
+  },
+  {
+    id: 'java-generics',
+    subject: 'java',
+    label: 'Java 제네릭·PECS',
+    labelEn: 'Generics & Type Erasure',
+    description: '불공변성, ? extends / ? super, Type Erasure',
+  },
+  {
+    id: 'java-stream',
+    subject: 'java',
+    label: 'Java 람다·Stream',
+    labelEn: 'Lambda, Stream & Optional',
+    description: '지연 연산, orElse vs orElseGet, 병렬 스트림',
+  },
 ];
 
 const SUBJECT_SORT_ORDER: Record<Subject, number> = {
@@ -183,6 +210,9 @@ export const TOPICS: Topic[] = [
   javaTypesMemoryTopic,
   javaOopModern17Topic,
   javaExceptionsResourcesTopic,
+  javaCollectionsHashMapTopic,
+  javaGenericsErasureTopic,
+  javaLambdaStreamTopic,
 ].sort((a, b) => {
   const subjectDiff = SUBJECT_SORT_ORDER[a.subject] - SUBJECT_SORT_ORDER[b.subject];
   return subjectDiff !== 0 ? subjectDiff : a.order - b.order;
@@ -207,6 +237,9 @@ export const QUIZZES: QuizQuestion[] = [
   ...javaMemoryQuizzes,
   ...javaOopQuizzes,
   ...javaExceptionQuizzes,
+  ...javaCollectionsQuizzes,
+  ...javaGenericsQuizzes,
+  ...javaStreamQuizzes,
 ];
 
 export function getTopicById(topicId: string): Topic | undefined {

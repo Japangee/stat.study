@@ -53,6 +53,10 @@
   1. **Java 기본 타입, 참조와 메모리 구조 (Stack/Heap & String Pool):** Primitive vs Wrapper 캐시(`-128~127`), String 불변성과 String Pool, Pass-by-Value 참조 복사, `StringBuilder`·`BigDecimal`
   2. **객체지향 설계와 Java 17+ 모던 문법 (`record`, `sealed class`, 합성):** 합성(Composition) vs 상속(Inheritance), `record` 얕은 불변성 및 Compact Constructor 방어적 복사(`List.copyOf`), `sealed interface`/`class`와 `permits` 계층 제어
   3. **예외 처리 전략과 리소스 관리 (`Checked/Unchecked`, `try-with-resources`):** `Throwable` 계층, Checked vs Unchecked 선택 기준, `finally` 반환/예외 덮어쓰기 함정, `AutoCloseable` LIFO 해제 및 `getSuppressed()` 억제 예외 보존
+- **Java Track 2 (확장 단원 4 ~ 6단원):**
+  4. **컬렉션 프레임워크 내부 동작:** `ArrayList` vs `LinkedList`, `HashMap` 해시 충돌·트리화(`TREEIFY_THRESHOLD=8`, `MIN_TREEIFY_CAPACITY=64`), `equals`/`hashCode` 규약과 가변 키 함정, `ConcurrentModificationException`
+  5. **제네릭과 타입 소거:** 제네릭 불공변성 vs 배열 공변성, 와일드카드 `PECS`(`? extends` / `? super`), Type Erasure 한계(`new T()`, `instanceof`, 오버로딩 충돌)
+  6. **람다, 함수형 인터페이스와 Stream API:** 4대 함수형 인터페이스, `effectively final`, 지연 연산 & Short-circuit, `Optional.orElse` vs `orElseGet`, `toList()` vs `Collectors.toList()`, 병렬 스트림 함정
 
 ### 후속 기능 확장 범위 (Phase 5 ~ Phase 6)
 - **Phase 5: 학습 진도 트래커 & 개인 메모**

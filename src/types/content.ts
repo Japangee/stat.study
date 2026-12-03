@@ -17,7 +17,10 @@ export type TopicCategory =
   | 'quality'
   | 'java-memory'
   | 'java-oop'
-  | 'java-exception';
+  | 'java-exception'
+  | 'java-collections'
+  | 'java-generics'
+  | 'java-stream';
 
 export type PythonLibrary =
   | 'scipy'
@@ -27,7 +30,7 @@ export type PythonLibrary =
   | 'pingouin'
   | 'sklearn';
 
-export type JavaLibrary = 'java-core' | 'java-17' | 'java-io';
+export type JavaLibrary = 'java-core' | 'java-17' | 'java-io' | 'java-collections' | 'java-stream';
 
 export type CodeLibrary = PythonLibrary | JavaLibrary;
 

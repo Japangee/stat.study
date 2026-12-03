@@ -20,7 +20,7 @@ describe('content data integrity', () => {
     const javaTopics = filterTopics({ subject: 'java' });
 
     expect(statTopics.length).toBeGreaterThanOrEqual(15);
-    expect(javaTopics.length).toBeGreaterThanOrEqual(3);
+    expect(javaTopics.length).toBeGreaterThanOrEqual(6);
     expect(TOPICS.length).toBe(statTopics.length + javaTopics.length);
 
     const topicIds = new Set<string>();
@@ -160,8 +160,8 @@ describe('content data integrity', () => {
   });
 
   it('contains valid 5-option quizzes with 1:1 optionExplanations, valid topicId & subject references, and KaTeX formulas', () => {
-    expect(QUIZZES.length).toBeGreaterThanOrEqual(130);
-    expect(filterQuizzes({ subject: 'java' }).length).toBeGreaterThanOrEqual(24);
+    expect(QUIZZES.length).toBeGreaterThanOrEqual(155);
+    expect(filterQuizzes({ subject: 'java' }).length).toBeGreaterThanOrEqual(48);
 
     const quizIds = new Set<string>();
     const quizTableIds = new Set<string>();
@@ -224,6 +224,9 @@ describe('content data integrity', () => {
       'java-types-memory',
       'java-oop-modern17',
       'java-exceptions-resources',
+      'java-collections-hashmap',
+      'java-generics-erasure',
+      'java-lambda-stream',
     ]);
     expect(filterTopics({ category: 'java-memory' }).map((t) => t.id)).toEqual([
       'java-types-memory',
@@ -233,6 +236,15 @@ describe('content data integrity', () => {
     ]);
     expect(filterTopics({ category: 'java-exception' }).map((t) => t.id)).toEqual([
       'java-exceptions-resources',
+    ]);
+    expect(filterTopics({ category: 'java-collections' }).map((t) => t.id)).toEqual([
+      'java-collections-hashmap',
+    ]);
+    expect(filterTopics({ category: 'java-generics' }).map((t) => t.id)).toEqual([
+      'java-generics-erasure',
+    ]);
+    expect(filterTopics({ category: 'java-stream' }).map((t) => t.id)).toEqual([
+      'java-lambda-stream',
     ]);
     expect(filterTopics({ category: 'regression' }).map((t) => t.id)).toEqual([
       'correlation-regression',
@@ -269,9 +281,12 @@ describe('content data integrity', () => {
     expect(filterTopics({ query: 'String Pool' }).map((t) => t.id)).toContain(
       'java-types-memory',
     );
+    expect(filterTopics({ query: 'PECS' }).map((t) => t.id)).toContain(
+      'java-generics-erasure',
+    );
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
 
-    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(36);
+    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(42);
   });
 
   it('validates hypothesis test flowchart graph references, acyclicity, and topic links', () => {
