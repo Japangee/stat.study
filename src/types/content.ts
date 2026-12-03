@@ -7,7 +7,10 @@ export type TopicCategory =
   | 'categorical'
   | 'nonparametric'
   | 'classification'
-  | 'probability';
+  | 'probability'
+  | 'multivariate'
+  | 'timeseries'
+  | 'quality';
 
 export type PythonLibrary =
   | 'scipy'
