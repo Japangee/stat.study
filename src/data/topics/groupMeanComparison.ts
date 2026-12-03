@@ -43,6 +43,49 @@ export const groupMeanComparisonTopic: Topic = {
       '정규성(Normality): 각 집단이 정규분포를 따라야 하며, 정규성 위배 시 비모수 검정(Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis)을 대안으로 사용합니다.',
       '등분산성(Homoscedasticity): ANOVA에서 등분산성(Levene p > 0.05)이 깨지면 Welch ANOVA(`pingouin.welch_anova` 또는 `statsmodels` One-way Welch)를 고려해야 합니다.',
     ],
+    examTraps: [
+      {
+        id: 'trap-comp-equal-var-default',
+        title: '`ttest_ind` 기본값 `equal_var=True` 함정',
+        trap: 'Levene 검정에서 $p < 0.05$로 등분산성이 기각되었는데도 `stats.ttest_ind(a, b)`를 옵션 없이 그대로 실행합니다.',
+        correction:
+          '`scipy.stats.ttest_ind`의 기본값은 `equal_var=True`(Student t)입니다. 이분산이거나 불확실할 때는 반드시 `equal_var=False`(Welch t)를 명시해야 합니다.',
+      },
+      {
+        id: 'trap-comp-paired-as-ind',
+        title: '대응표본 자료에 독립표본 t-검정 오용',
+        trap: '동일 학생의 사전·사후 점수를 두 별개 집단처럼 `ttest_ind`로 비교합니다.',
+        correction:
+          '동일 대상의 반복 측정은 양의 상관관계를 가지므로 독립성 가정을 위반합니다. 반드시 `ttest_rel(after, before)` 또는 `ttest_1samp(after - before, 0)`을 사용해야 합니다.',
+      },
+      {
+        id: 'trap-comp-anova-all-diff',
+        title: 'ANOVA 기각 후 "모든 집단이 서로 다르다" 단정',
+        trap: '일원배치 ANOVA에서 $p = 0.002 < 0.05$가 나오면 A, B, C 세 집단 평균이 모두 서로 다르다고 결론 내립니다.',
+        correction:
+          'ANOVA의 대립가설은 "**적어도 한 쌍**의 모평균이 다르다"입니다. 정확히 어떤 쌍이 다른지는 Tukey HSD 등 **사후검정**을 통해서만 판정할 수 있습니다.',
+      },
+    ],
+    nuanceComparisons: [
+      {
+        id: 'nuance-comp-student-welch',
+        leftLabel: 'Student t-검정 (`equal_var=True`)',
+        rightLabel: "Welch's t-검정 (`equal_var=False`)",
+        difference:
+          'Student t는 합동분산($s_p^2$)과 정수 자유도 $n_1 + n_2 - 2$를 사용하지만, Welch t는 각 집단 분산을 그대로 쓰고 Satterthwaite 근사 소수 자유도를 사용합니다.',
+        whenToUse:
+          'Levene 검정 $p \\ge 0.05$이면 Student t를 쓸 수 있으나, 표본 크기가 다르고 등분산이 불확실할 때는 Welch t가 제1종 오류를 더 잘 통제합니다.',
+      },
+      {
+        id: 'nuance-comp-ind-paired',
+        leftLabel: '독립표본 t-검정 (`ttest_ind`)',
+        rightLabel: '대응표본 t-검정 (`ttest_rel`)',
+        difference:
+          '독립표본은 서로 다른 두 집단 평균의 차이를 보고, 대응표본은 짝지어진 쌍의 차이 $d_i$가 $0$인지 단일표본 t-검정과 동일하게 검정($df = n_{\\text{pairs}} - 1$)합니다.',
+        whenToUse:
+          'A/B 테스트처럼 무작위 배정된 다른 그룹은 `ttest_ind`, 동일 대상 전·후 측정이나 매칭 쌍은 `ttest_rel`을 선택합니다.',
+      },
+    ],
   },
   python: {
     snippets: [

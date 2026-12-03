@@ -274,7 +274,7 @@ from scipy import stats
 diff = np.asarray(sample) - 75.0
 stat, p_val = stats.wilcoxon(diff, alternative='two-sided')
 print(f"W={stat:.4f}, p-value={p_val:.4f}")`,
-    relatedTopicId: 'group-mean-comparison',
+    relatedTopicId: 'normality-nonparametric',
   },
   'res-student-t': {
     kind: 'result',
@@ -318,7 +318,7 @@ print(f"Welch t={t_stat:.4f}, p-value={p_val:.4f}")`,
 
 u_stat, p_val = stats.mannwhitneyu(group_a, group_b, alternative='two-sided')
 print(f"U={u_stat:.4f}, p-value={p_val:.4f}")`,
-    relatedTopicId: 'group-mean-comparison',
+    relatedTopicId: 'normality-nonparametric',
   },
   'res-paired-t': {
     kind: 'result',
@@ -347,7 +347,7 @@ print(f"Paired t={t_stat:.4f}, p-value={p_val:.4f}")`,
 
 w_stat, p_val = stats.wilcoxon(after, before, alternative='two-sided')
 print(f"W={w_stat:.4f}, p-value={p_val:.4f}")`,
-    relatedTopicId: 'group-mean-comparison',
+    relatedTopicId: 'normality-nonparametric',
   },
   'res-oneway-anova': {
     kind: 'result',
@@ -366,7 +366,7 @@ print(f"ANOVA F={f_stat:.4f}, p-value={p_val:.6f}")
 # 유의(p < 0.05) 시 사후검정
 tukey = pairwise_tukeyhsd(endog=df['score'], groups=df['group'], alpha=0.05)
 print(tukey)`,
-    relatedTopicId: 'group-mean-comparison',
+    relatedTopicId: 'anova-advanced-posthoc',
     suggestedDistribution: { type: 'f', tail: 'right', df1: 3, df2: 20 },
   },
   'res-kruskal': {
@@ -381,7 +381,7 @@ print(tukey)`,
 
 h_stat, p_val = stats.kruskal(grp_a, grp_b, grp_c)
 print(f"Kruskal-Wallis H={h_stat:.4f}, p-value={p_val:.4f}")`,
-    relatedTopicId: 'group-mean-comparison',
+    relatedTopicId: 'normality-nonparametric',
     suggestedDistribution: { type: 'chisq', tail: 'right', df1: 2 },
   },
   'res-pearson': {
@@ -463,6 +463,7 @@ observed = [18, 22, 16, 25, 19, 20]
 expected = [20, 20, 20, 20, 20, 20]
 chi2_stat, p_val = stats.chisquare(f_obs=observed, f_exp=expected)
 print(f"Chi2={chi2_stat:.4f}, p-value={p_val:.4f}")`,
+    relatedTopicId: 'categorical-chi-square',
     suggestedDistribution: { type: 'chisq', tail: 'right', df1: 5 },
   },
   'res-chi2-indep': {
@@ -478,6 +479,7 @@ print(f"Chi2={chi2_stat:.4f}, p-value={p_val:.4f}")`,
 table = [[30, 15], [12, 28]]
 chi2_stat, p_val, dof, expected = stats.chi2_contingency(table)
 print(f"Chi2={chi2_stat:.4f}, df={dof}, p-value={p_val:.4f}")`,
+    relatedTopicId: 'categorical-chi-square',
     suggestedDistribution: { type: 'chisq', tail: 'right', df1: 1 },
   },
   'res-fisher': {
@@ -493,5 +495,6 @@ print(f"Chi2={chi2_stat:.4f}, df={dof}, p-value={p_val:.4f}")`,
 table = [[6, 1], [2, 7]]
 odds_ratio, p_val = stats.fisher_exact(table, alternative='two-sided')
 print(f"Odds Ratio={odds_ratio:.4f}, p-value={p_val:.4f}")`,
+    relatedTopicId: 'categorical-chi-square',
   },
 };

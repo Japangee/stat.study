@@ -3,7 +3,9 @@ export type TopicCategory =
   | 'estimation'
   | 'hypothesis'
   | 'comparison'
-  | 'regression';
+  | 'regression'
+  | 'categorical'
+  | 'nonparametric';
 
 export type PythonLibrary =
   | 'scipy'
@@ -46,11 +48,28 @@ export interface ResultTableExample {
   interpretationPoints: string[];
 }
 
+export interface ExamTrap {
+  id: string;
+  title: string;
+  trap: string;
+  correction: string;
+}
+
+export interface NuanceComparison {
+  id: string;
+  leftLabel: string;
+  rightLabel: string;
+  difference: string;
+  whenToUse: string;
+}
+
 export interface TopicTheorySection {
   overview: string;
   keyPoints: string[];
   formulas: FormulaItem[];
   assumptions: string[];
+  examTraps: ExamTrap[];
+  nuanceComparisons: NuanceComparison[];
 }
 
 export interface TopicPythonSection {
@@ -85,5 +104,6 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
+  optionExplanations: string[];
   formulaLatex?: string;
 }

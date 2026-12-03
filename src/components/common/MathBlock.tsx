@@ -100,10 +100,45 @@ export function MathBlock({
   );
 }
 
-const MATH_DELIMITER_REGEX = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
+const BLOCK_OR_CODE_REGEX = /(\$\$[\s\S]+?\$\$|`[^`\n]+?`)/g;
+const BOLD_REGEX = /(\*\*[^*\n]+?\*\*)/g;
+const INLINE_MATH_REGEX = /(\$[^$\n]+?\$)/g;
+
+function renderInlineMath(segment: string, keyPrefix: string) {
+  const parts = segment.split(INLINE_MATH_REGEX);
+  return parts.map((part, idx) => {
+    const key = `${keyPrefix}-m-${idx}`;
+    if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+      return (
+        <MathBlock
+          key={key}
+          latex={part.slice(1, -1)}
+          displayMode={false}
+          className="mx-0.5"
+        />
+      );
+    }
+    return <Fragment key={key}>{part}</Fragment>;
+  });
+}
+
+function renderBoldAndMath(segment: string, keyPrefix: string) {
+  const parts = segment.split(BOLD_REGEX);
+  return parts.map((part, idx) => {
+    const key = `${keyPrefix}-b-${idx}`;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={key} className="font-semibold text-slate-900 dark:text-slate-100">
+          {renderInlineMath(part.slice(2, -2), key)}
+        </strong>
+      );
+    }
+    return <Fragment key={key}>{renderInlineMath(part, key)}</Fragment>;
+  });
+}
 
 export function MathText({ text, className = '' }: { text: string; className?: string }) {
-  const parts = useMemo(() => text.split(MATH_DELIMITER_REGEX), [text]);
+  const parts = useMemo(() => text.split(BLOCK_OR_CODE_REGEX), [text]);
 
   return (
     <span className={className}>
@@ -118,17 +153,17 @@ export function MathText({ text, className = '' }: { text: string; className?: s
             />
           );
         }
-        if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
           return (
-            <MathBlock
+            <code
               key={index}
-              latex={part.slice(1, -1)}
-              displayMode={false}
-              className="mx-0.5"
-            />
+              className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.9em] text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+            >
+              {part.slice(1, -1)}
+            </code>
           );
         }
-        return <Fragment key={index}>{part}</Fragment>;
+        return <Fragment key={index}>{renderBoldAndMath(part, String(index))}</Fragment>;
       })}
     </span>
   );

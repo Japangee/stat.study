@@ -195,6 +195,7 @@ export function QuizRunner({
         {isSubmitted && (
           <QuizExplanationBox
             question={currentQuestion}
+            selectedOption={selectedOption}
             isCorrect={isCorrect}
             isLast={isLast}
             canRemoveFromWrongNote={isCorrect && wrongAnswerIds.has(currentQuestion.id)}

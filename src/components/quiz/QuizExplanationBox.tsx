@@ -4,6 +4,7 @@ import type { QuizQuestion } from '@/types/content';
 
 interface QuizExplanationBoxProps {
   question: QuizQuestion;
+  selectedOption: number | null;
   isCorrect: boolean;
   isLast: boolean;
   canRemoveFromWrongNote: boolean;
@@ -13,6 +14,7 @@ interface QuizExplanationBoxProps {
 
 export function QuizExplanationBox({
   question,
+  selectedOption,
   isCorrect,
   isLast,
   canRemoveFromWrongNote,
@@ -21,7 +23,7 @@ export function QuizExplanationBox({
 }: QuizExplanationBoxProps) {
   return (
     <div
-      className={`space-y-3 rounded-xl border p-4 ${
+      className={`space-y-3.5 rounded-xl border p-4 ${
         isCorrect
           ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/60 dark:bg-emerald-950/25'
           : 'border-rose-200 bg-rose-50/60 dark:border-rose-900/60 dark:bg-rose-950/25'
@@ -64,6 +66,47 @@ export function QuizExplanationBox({
       <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
         <MathText text={question.explanation} />
       </p>
+
+      {question.optionExplanations.length > 0 && (
+        <div className="space-y-2 rounded-lg border border-slate-200/80 bg-white/80 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+          <div className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+            선지별 상세 해설 (1:1 분석)
+          </div>
+          <ul className="space-y-1.5 text-xs leading-relaxed">
+            {question.optionExplanations.map((optExp, idx) => {
+              const isAnswerOpt = idx === question.correctIndex;
+              const isChosenOpt = idx === selectedOption;
+              return (
+                <li
+                  key={idx}
+                  className={`flex items-start gap-2 rounded-md px-2 py-1.5 ${
+                    isAnswerOpt
+                      ? 'bg-emerald-50/90 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100'
+                      : isChosenOpt
+                        ? 'bg-rose-50/90 text-rose-950 dark:bg-rose-950/40 dark:text-rose-100'
+                        : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
+                      isAnswerOpt
+                        ? 'bg-emerald-600 text-white'
+                        : isChosenOpt
+                          ? 'bg-rose-600 text-white'
+                          : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
+                    }`}
+                  >
+                    {idx + 1}
+                  </span>
+                  <span className="flex-1">
+                    <MathText text={optExp} />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       {question.formulaLatex && (
         <MathBlock label="관련 핵심 수식" latex={question.formulaLatex} />

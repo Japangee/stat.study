@@ -50,6 +50,65 @@ export const descriptiveStatsTopic: Topic = {
       'Shapiro-Wilk 정규성 검정은 표본 크기가 너무 크면(예: n > 5,000) 미세한 차이에도 귀무가설(정규성)을 기각하므로 Q-Q Plot과 왜도·첨도를 함께 확인해야 합니다.',
       '범주형 명목 변수에는 평균이나 표준편차를 적용할 수 없으며 빈도와 최빈값(Mode)을 사용합니다.',
     ],
+    examTraps: [
+      {
+        id: 'trap-desc-ddof',
+        title: 'NumPy vs Pandas 표준편차 ddof 기본값 함정',
+        trap: '`np.std(x)`와 `pd.Series(x).std()`가 항상 동일한 표본표준편차를 반환한다고 생각합니다.',
+        correction:
+          'NumPy는 `ddof=0`(모표준편차, 분모 $n$)이 기본값이고, Pandas는 `ddof=1`(표본표준편차, 분모 $n-1$)이 기본값입니다. 표본표준편차를 구할 때는 `np.std(x, ddof=1)`을 명시해야 합니다.',
+      },
+      {
+        id: 'trap-desc-kurtosis',
+        title: '첨도 기준값(0 vs 3) 혼동 함정',
+        trap: '정규분포의 첨도는 항상 3이므로 초과 첨도가 0이면 납작한 분포(Platykurtic)라고 오해합니다.',
+        correction:
+          'Pearson 첨도 기준 정규분포는 3이지만, `scipy.stats.kurtosis` 기본값(`fisher=True`)은 $-3$을 뺀 **초과 첨도(Excess Kurtosis)**를 반환하므로 정규분포 기준이 $0$입니다.',
+      },
+      {
+        id: 'trap-desc-shapiro-n',
+        title: 'Shapiro-Wilk 검정의 대표본 과민 반응 함정',
+        trap: '표본이 $n = 10,000$일 때 Shapiro-Wilk $p < 0.05$가 나오면 무조건 비모수 검정만 써야 한다고 단정합니다.',
+        correction:
+          'Shapiro-Wilk는 표본이 매우 클수록 사소한 정규성 이탈도 유의하게 판정합니다. 대표본에서는 Q-Q Plot, 왜도·초과첨도, 중심극한정리(CLT)를 함께 고려해야 합니다.',
+      },
+      {
+        id: 'trap-desc-cdf-ppf',
+        title: 'stats.norm.cdf vs stats.norm.ppf 함수 혼동',
+        trap: '유의수준에 따른 $Z$-임계값을 구할 때 `stats.norm.cdf(0.975)`를 호출합니다.',
+        correction:
+          '`cdf(x)`는 값 $x$ 이하의 **누적확률**을 구하고, `ppf(q)`는 누적확률 $q$에 해당하는 **분위수(임계값)**를 역산합니다.',
+      },
+    ],
+    nuanceComparisons: [
+      {
+        id: 'nuance-desc-center-spread',
+        leftLabel: '평균 & 표준편차 (Mean & SD)',
+        rightLabel: '중앙값 & IQR (Median & IQR)',
+        difference:
+          '평균과 표준편차는 모든 관측치의 값 크기를 반영해 이상치에 민감하지만, 중앙값과 $\\text{IQR} = Q_3 - Q_1$은 순위·백분위 기반이라 이상치에 강건(Robust)합니다.',
+        whenToUse:
+          '대칭·정규분포 자료에는 평균·표준편차를, 소득·체류시간 등 치우친 분포나 이상치가 있는 자료에는 중앙값·IQR을 보고합니다.',
+      },
+      {
+        id: 'nuance-desc-skew-kurt',
+        leftLabel: '왜도 (Skewness, $g_1$)',
+        rightLabel: '초과 첨도 (Excess Kurtosis, $g_2$)',
+        difference:
+          '왜도는 분포의 **좌우 비대칭 방향**(3차 적률)을 측정하고, 첨도는 정규분포 대비 **꼬리 두께와 중심 뾰족함**(4차 적률)을 측정합니다.',
+        whenToUse:
+          '치우침 방향(평균과 중앙값 대소 비교)은 왜도로, 극단치 발생 빈도(Heavy-tail 여부)는 초과 첨도로 진단합니다.',
+      },
+      {
+        id: 'nuance-desc-cdf-ppf',
+        leftLabel: '누적분포함수 (`norm.cdf`)',
+        rightLabel: '백분위수 함수 (`norm.ppf`)',
+        difference:
+          '`cdf(z)`는 관측치/통계량 $z$를 입력받아 누적확률 $P(Z \\le z)$를 반환하며, `ppf(q)`는 확률 $q \\in (0, 1)$를 입력받아 경계값 $z_q$를 반환하는 역함수입니다.',
+        whenToUse:
+          '$p$-value나 구간 확률 계산에는 `cdf`(또는 `sf`)를, 신뢰구간 임계값($z_{0.025} \\approx 1.96$) 계산에는 `ppf`를 사용합니다.',
+      },
+    ],
   },
   python: {
     snippets: [

@@ -22,16 +22,32 @@
   - 즉시 채점, 수식/코드 기반 해설 표시
   - 오답 자동 수집, 오답노트 전용 재응시 모드, 정답 처리 시 오답 해제 옵션
   - `localStorage` 영속화 + JSON 내보내기/불러오기 모달
-  - 초기 시드 문항 20개 이상(단원당 이론 2~3문항 + 결과표 해석 1~2문항)
+  - 초기 시드 문항(단원당 이론 + 결과표 해석) 탑재 후, 개념 커버리지 기준 확장
 - **Phase 4 (PR #4): 인터랙티브 통계 시뮬레이터**
   - **분포 & 기각역 시각화기:** 정규($Z$), $t$, $\chi^2$, $F$ 분포 선택, 자유도($df$)·유의수준($\alpha$)·검정 방향(양측/좌측/우측) 슬라이더 및 검정통계량 입력에 따른 실시간 SVG 곡선·기각역·p-value 렌더링
   - **가설검정 선택 플로우차트:** 종속/독립변수 유형(연속형/범주형), 집단 수, 정규성 만족 여부에 따라 적합한 통계 검정법과 해당 Python 코드(`scipy`/`statsmodels`)를 추천하는 인터랙티브 의사결정 트리
 
-### 후속 확장 범위 (Phase 5 ~ Phase 6)
-- **Phase 5 (PR #5): 학습 진도 트래커 & 개인 메모**
+### 커리큘럼 확장 로드맵 (6 ~ 15단원 + Full Concept Coverage 퀴즈)
+> 모든 단원은 `[이론 요약 + 수식 + examTraps(≥3) + nuanceComparisons(≥2쌍) + Python 치트시트·결과표 해석]`과 **개념 누락 방지(Full Concept Coverage)** 원칙에 따른 5지선다 퀴즈(`optionExplanations` 포함)를 갖춘다.
+
+- **커리큘럼 확장 1차 (6 ~ 8단원 + 1~5단원 퀴즈 개념 커버리지 보충):**
+  6. **범주형 자료 분석 (카이제곱 검정):** 적합도·독립성·동질성 검정, 기대빈도 5 미만 조건과 피셔 정확검정(Fisher's exact test) (`scipy.stats.chisquare`, `chi2_contingency`, `fisher_exact`)
+  7. **정규성·등분산성 검정 및 비모수 통계:** Shapiro-Wilk, Levene vs Bartlett 검정, 모수 vs 비모수 대응표(t-검정 vs Mann-Whitney U / 대응표본 t vs Wilcoxon 부호순위 / ANOVA vs Kruskal-Wallis / Pearson vs Spearman) (`scipy.stats` 비모수 함수군)
+  8. **분산분석(ANOVA) 심화 및 사후검정:** 이원배치 분산분석(Two-way ANOVA), 주효과와 교호작용(Interaction) 해석, 다중비교 문제(FWER 팽창)와 Tukey HSD · Bonferroni 사후검정 (`statsmodels` `anova_lm`, `pairwise_tukeyhsd`, `multipletests`)
+- **커리큘럼 확장 2차 이후 (9 ~ 15단원 예정):**
+  9. **회귀모형 진단과 변수선택·정규화:** 잔차 패턴·영향점(Cook's D), 단계적 선택법(Stepwise), Ridge/Lasso 정규화
+  10. **로지스틱 회귀와 분류 성능 지표:** 오즈비(Odds Ratio), 로그오즈(Logit), 혼동행렬, ROC-AUC, Log-loss (`statsmodels.Logit`, `sklearn.metrics`)
+  11. **표본추출과 실험계획법(DOE):** 단순·층화·집락·계통추출, 무작위화·블록설계·반복측정 ANOVA
+  12. **확률분포 심화와 베이지안 추론 기초:** 이항·포아송·지수·기하분포의 성질, 조건부확률과 베이즈 정리, 사전·사후분포
+  13. **다변량 분석 (차원축소·군집화):** 주성분분석(PCA) 스크리 도표·설명분산비율, 요인분석, K-means 및 계층적 군집분석
+  14. **시계열 분석 기초:** 정상성(ADF 검정), 차분, 자기상관(ACF/PACF), ARIMA 및 지수평활법
+  15. **재표집 추론과 다중가설 보정:** 부트스트랩(Bootstrap) 신뢰구간, 순열검정(Permutation Test), FDR(Benjamini-Hochberg) 보정
+
+### 후속 기능 확장 범위 (Phase 5 ~ Phase 6)
+- **Phase 5: 학습 진도 트래커 & 개인 메모**
   - 단원별 이해도 상태(`미학습` / `복습 필요` / `완료`) 토글 및 홈 대시보드 진도율 시각화
   - 단원별 개인 마크다운 메모 작성·저장(`localStorage` 스키마 v2 마이그레이션 + JSON 백업 통합)
-- **Phase 6 (PR #6): Pyodide 기반 브라우저 내 Python 실기 실습실**
+- **Phase 6: Pyodide 기반 브라우저 내 Python 실기 실습실**
   - Pyodide 런타임 지연 로딩(Lazy Load) 및 `numpy`, `scipy`, `pandas`, `statsmodels` 환경 구성
   - 치트시트 코드의 "직접 실행해보기" 연동 및 샘플 데이터셋 기반 코드 에디터/실행 결과 출력
 

@@ -32,9 +32,11 @@ describe('MathBlock', () => {
 
   it('renders mixed prose and inline/block math via MathText', () => {
     const html = renderToStaticMarkup(
-      <MathText text="표준정규분포 $Z \sim N(0, 1)$ 에서 임계값은 $z_{0.025} = 1.96$ 입니다." />,
+      <MathText text="표준정규분포 $Z \sim N(0, 1)$ 에서 **임계값**은 `norm.ppf(0.975)` 로 $z_{0.025} = 1.96$ 입니다." />,
     );
     expect(html).toContain('표준정규분포');
     expect(html).toContain('katex');
+    expect(html).toContain('<strong');
+    expect(html).toContain('<code');
   });
 });
