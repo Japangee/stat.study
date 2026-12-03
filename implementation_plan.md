@@ -39,10 +39,10 @@
   10. **로지스틱 회귀분석:** 오즈(Odds)·오즈비($e^{\beta}$), 로그 오즈(Logit), 우도비 검정(LLR p-value), 의사결정계수(Pseudo $R^2$), 혼동행렬(Precision·Recall·Specificity)·ROC-AUC (`statsmodels.formula.api.logit`)
   11. **주요 이산·연속 확률분포:** 이항·포아송·기하·초기하 & 균등·지수·감마·베타 분포 성립 조건, 기댓값·분산, 무기억성, 분포 간 근사 조건 (`scipy.stats` `pmf`/`pdf`/`cdf`/`ppf`/`rvs`)
   12. **조건부 확률과 베이즈 정리:** 조건부 확률, 독립사건 vs 배반사건, 전확률 공식, 베이즈 업데이트, 진단검사 양성예측도(민감도·특이도·유병률 효과) (`pandas.crosstab`)
-- **커리큘럼 확장 3차 이후 (13 ~ 15단원 예정):**
-  13. **표본추출과 실험계획법(DOE):** 단순·층화·집락·계통추출, 무작위화·블록설계·반복측정 ANOVA
-  14. **다변량 분석 (차원축소·군집화):** 주성분분석(PCA) 스크리 도표·설명분산비율, 요인분석, K-means 및 계층적 군집분석
-  15. **시계열 분석 & 재표집 추론:** 정상성(ADF)·ACF/PACF·ARIMA, 부트스트랩·순열검정·FDR(Benjamini-Hochberg) 보정
+- **커리큘럼 확장 3차 (13 ~ 15단원 구현):**
+  13. **다변량 분석 기초 (PCA · 군집분석):** 주성분분석(표준화 필요성, 고유값과 분산설명률, Scree plot·누적기여율 기준), K-평균 군집분석(거리 기반 스케일링, 엘보우 기법, 실루엣 계수) (`sklearn` `StandardScaler`, `PCA`, `KMeans`, `silhouette_score`)
+  14. **시계열 분석 기초:** 정상성 조건과 차분, ADF 단위근 검정(귀무가설 방향 주의), ACF·PACF 절단 패턴을 통한 AR·MA·ARMA·ARIMA 차수 식별 (`statsmodels` `adfuller`, `acf`, `pacf`, `ARIMA`)
+  15. **통계적 공정관리(SPC) 및 신뢰성 기초:** 우연원인 vs 이상원인, 계량형($\bar{X}-R$)·계수형($p, np, c, u$) 관리도 선택, 관리한계선(UCL/LCL) vs 규격한계선(USL/LSL), 공정능력지수($C_p, C_{pk}$), 와이블 분포 형상모수와 욕조곡선 (`numpy`/`pandas` 관리한계 및 $C_p, C_{pk}$ 산출)
 
 ### 후속 기능 확장 범위 (Phase 5 ~ Phase 6)
 - **Phase 5: 학습 진도 트래커 & 개인 메모**

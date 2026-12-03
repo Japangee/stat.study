@@ -7,10 +7,13 @@ import { descriptiveQuizzes } from './quizzes/descriptiveQuizzes';
 import { estimationQuizzes } from './quizzes/estimationQuizzes';
 import { hypothesisQuizzes } from './quizzes/hypothesisQuizzes';
 import { logisticQuizzes } from './quizzes/logisticQuizzes';
+import { multivariateQuizzes } from './quizzes/multivariateQuizzes';
 import { nonparametricQuizzes } from './quizzes/nonparametricQuizzes';
 import { probabilityDistQuizzes } from './quizzes/probabilityDistQuizzes';
 import { regressionDiagQuizzes } from './quizzes/regressionDiagQuizzes';
 import { regressionQuizzes } from './quizzes/regressionQuizzes';
+import { spcReliabilityQuizzes } from './quizzes/spcReliabilityQuizzes';
+import { timeSeriesQuizzes } from './quizzes/timeSeriesQuizzes';
 import { anovaAdvancedPosthocTopic } from './topics/anovaAdvancedPosthoc';
 import { categoricalChiSquareTopic } from './topics/categoricalChiSquare';
 import { conditionalProbabilityBayesTopic } from './topics/conditionalProbabilityBayes';
@@ -20,9 +23,12 @@ import { estimationCiTopic } from './topics/estimationCi';
 import { groupMeanComparisonTopic } from './topics/groupMeanComparison';
 import { hypothesisTestingTopic } from './topics/hypothesisTesting';
 import { logisticRegressionTopic } from './topics/logisticRegression';
+import { multivariatePcaClusteringTopic } from './topics/multivariatePcaClustering';
 import { normalityNonparametricTopic } from './topics/normalityNonparametric';
 import { probabilityDistributionsTopic } from './topics/probabilityDistributions';
 import { regressionDiagnosticsTopic } from './topics/regressionDiagnostics';
+import { spcReliabilityTopic } from './topics/spcReliability';
+import { timeSeriesBasicsTopic } from './topics/timeSeriesBasics';
 
 export interface TopicCategoryMeta {
   id: TopicCategory;
@@ -86,6 +92,24 @@ export const TOPIC_CATEGORIES: TopicCategoryMeta[] = [
     labelEn: 'Probability & Bayes',
     description: '이산·연속 확률분포, 조건부 확률, 베이즈 정리',
   },
+  {
+    id: 'multivariate',
+    label: '다변량·군집',
+    labelEn: 'Multivariate & Clustering',
+    description: 'PCA 고유값·Scree, K-Means 엘보우·실루엣 계수',
+  },
+  {
+    id: 'timeseries',
+    label: '시계열 분석',
+    labelEn: 'Time Series Analysis',
+    description: '정상성·차분, ADF 검정, ACF/PACF, ARIMA',
+  },
+  {
+    id: 'quality',
+    label: '공정관리·신뢰성',
+    labelEn: 'SPC & Reliability',
+    description: 'X̄-R·계수형 관리도, Cp/Cpk, 와이블 욕조곡선',
+  },
 ];
 
 export const TOPICS: Topic[] = [
@@ -101,6 +125,9 @@ export const TOPICS: Topic[] = [
   logisticRegressionTopic,
   probabilityDistributionsTopic,
   conditionalProbabilityBayesTopic,
+  multivariatePcaClusteringTopic,
+  timeSeriesBasicsTopic,
+  spcReliabilityTopic,
 ].sort((a, b) => a.order - b.order);
 
 export const QUIZZES: QuizQuestion[] = [
@@ -116,6 +143,9 @@ export const QUIZZES: QuizQuestion[] = [
   ...logisticQuizzes,
   ...probabilityDistQuizzes,
   ...bayesQuizzes,
+  ...multivariateQuizzes,
+  ...timeSeriesQuizzes,
+  ...spcReliabilityQuizzes,
 ];
 
 export function getTopicById(topicId: string): Topic | undefined {
