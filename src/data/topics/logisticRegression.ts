@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const logisticRegressionTopic: Topic = {
   id: 'logistic-regression',
   order: 10,
+  subject: 'statistics',
   category: 'classification',
   title: '로지스틱 회귀분석 (Logistic Regression)',
   titleEn: 'Logistic Regression, Odds Ratio & Classification Metrics',

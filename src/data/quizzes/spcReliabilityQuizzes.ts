@@ -4,6 +4,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-01',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '통계적 공정관리(SPC)에서 변동 원인(우연원인 vs 이상원인)과 관리도 대응 원칙으로 가장 옳은 것은?',
@@ -28,6 +29,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-02',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '측정 자료 유형과 부분군(또는 검사 단위) 크기에 따른 관리도 선택 연결이 **모두** 올바른 것은?',
@@ -52,6 +54,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-03',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '관리한계선(UCL/LCL)과 규격한계선(USL/LSL)의 차이 및 관리도 판독 순서에 대한 설명으로 가장 옳은 것은?',
@@ -76,6 +79,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-04',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`어느 공정의 규격이 $\text{LSL} = 40$, $\text{USL} = 60$이고 공정 평균 $\mu = 55$, 공정 표준편차 $\sigma = 2.0$일 때, 공정능력지수 $C_p$와 $C_{pk}$의 값 및 해석으로 옳은 것은?`,
@@ -100,6 +104,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-05',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '신뢰성 분석에서 와이블(Weibull) 분포의 형상모수(Shape Parameter, β)와 욕조곡선(Bathtub Curve)의 연결로 가장 옳은 것은?',
@@ -125,6 +130,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-06',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '관리도(Control Chart)의 이상 신호 판정 규칙(Western Electric Rules)과 산포 추정(R̄/d₂)에 대한 설명으로 옳은 것은?',
@@ -150,6 +156,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-07',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 부분군 크기 $n = 5$인 공정의 $\bar{X}-R$ 관리한계 및 공정능력(` + '`USL=106, LSL=94`' + String.raw`) 산출 결과표이다. 해석으로 가장 옳은 것은?`,
@@ -193,6 +200,7 @@ export const spcReliabilityQuizzes: QuizQuestion[] = [
   {
     id: 'q-spc-08',
     topicId: 'spc-reliability',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 특성수명 ` + '`η = 1,000시간`' + String.raw`인 세 부품(A, B, C)의 ` + '`scipy.stats.weibull_min`' + String.raw` 신뢰성 분석 결과표이다. 해석으로 가장 옳은 것은?`,

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code2, FileSpreadsheet, Sigma } from 'lucide-react';
+import { ArrowRight, Code2, FileSpreadsheet, FlaskConical, Sigma } from 'lucide-react';
 import { getCategoryMeta } from '@/data';
 import type { Topic } from '@/types/content';
 
@@ -10,6 +10,14 @@ interface TopicCardProps {
 export function TopicCard({ topic }: TopicCardProps) {
   const categoryMeta = getCategoryMeta(topic.category);
   const orderLabel = String(topic.order).padStart(2, '0');
+  const isJava = topic.subject === 'java';
+  const snippetCount = isJava
+    ? (topic.java?.snippets.length ?? 0)
+    : (topic.python?.snippets.length ?? 0);
+  const tableCount = isJava
+    ? (topic.java?.resultTables.length ?? 0)
+    : (topic.python?.resultTables.length ?? 0);
+  const missionCount = topic.practiceMissions?.length ?? 0;
 
   return (
     <Link
@@ -17,10 +25,18 @@ export function TopicCard({ topic }: TopicCardProps) {
       className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-700"
     >
       <div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-md bg-sky-50 px-2 py-0.5 font-mono text-xs font-semibold text-sky-700 dark:bg-sky-950/70 dark:text-sky-300">
-            Unit {orderLabel}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <span
+              className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${
+                isJava
+                  ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
+                  : 'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300'
+              }`}
+            >
+              {isJava ? `Java · Unit ${orderLabel}` : `Unit ${orderLabel}`}
+            </span>
+          </div>
           {categoryMeta && (
             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
               {categoryMeta.label}
@@ -53,21 +69,39 @@ export function TopicCard({ topic }: TopicCardProps) {
 
       <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
         <div className="flex flex-wrap items-center gap-3">
+          {!isJava && (
+            <span className="inline-flex items-center gap-1">
+              <Sigma className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+              수식 {topic.theory.formulas.length}
+            </span>
+          )}
           <span className="inline-flex items-center gap-1">
-            <Sigma className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            수식 {topic.theory.formulas.length}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Code2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            코드 {topic.python.snippets.length}
+            <Code2
+              className={`h-3.5 w-3.5 ${
+                isJava ? 'text-amber-600 dark:text-amber-400' : 'text-sky-600 dark:text-sky-400'
+              }`}
+              aria-hidden="true"
+            />
+            코드 {snippetCount}
           </span>
           <span className="inline-flex items-center gap-1">
             <FileSpreadsheet
-              className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400"
+              className={`h-3.5 w-3.5 ${
+                isJava ? 'text-amber-600 dark:text-amber-400' : 'text-sky-600 dark:text-sky-400'
+              }`}
               aria-hidden="true"
             />
-            결과표 {topic.python.resultTables.length}
+            결과표 {tableCount}
           </span>
+          {missionCount > 0 && (
+            <span className="inline-flex items-center gap-1">
+              <FlaskConical
+                className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400"
+                aria-hidden="true"
+              />
+              실습 {missionCount}
+            </span>
+          )}
         </div>
 
         <span className="inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400">

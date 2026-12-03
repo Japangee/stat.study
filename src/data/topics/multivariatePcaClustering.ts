@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const multivariatePcaClusteringTopic: Topic = {
   id: 'multivariate-pca-clustering',
   order: 13,
+  subject: 'statistics',
   category: 'multivariate',
   title: '다변량 분석 기초 (PCA · 군집분석)',
   titleEn: 'Multivariate Analysis: PCA & K-Means Clustering',

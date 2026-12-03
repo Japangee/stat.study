@@ -4,6 +4,7 @@ export const categoricalQuizzes: QuizQuestion[] = [
   {
     id: 'q-cat-01',
     topicId: 'categorical-chi-square',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '다음 중 카이제곱 적합도 검정, 독립성 검정, 동질성 검정의 구분으로 가장 옳은 것은?',
@@ -28,6 +29,7 @@ export const categoricalQuizzes: QuizQuestion[] = [
   {
     id: 'q-cat-02',
     topicId: 'categorical-chi-square',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`전체 $N = 200$명을 대상으로 성별(남/여)과 구독 플랜(3종류)의 독립성을 검정하려 한다. 남성 전체가 $120$명이고 Basic 플랜 전체 선택자가 $50$명일 때, (남성, Basic) 셀의 기대빈도 $E_{11}$과 전체 교차표의 자유도 $df$는?`,
@@ -52,6 +54,7 @@ export const categoricalQuizzes: QuizQuestion[] = [
   {
     id: 'q-cat-03',
     topicId: 'categorical-chi-square',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '교차분할표의 카이제곱 검정 조건(기대빈도 조건), 검정 방향(꼬리), 그리고 Fisher 정확검정 전환 기준으로 옳은 것은?',
@@ -76,6 +79,7 @@ export const categoricalQuizzes: QuizQuestion[] = [
   {
     id: 'q-cat-04',
     topicId: 'categorical-chi-square',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`Python ` + '`scipy.stats.chisquare`' + String.raw`를 이용해 주사위나 범주 비율의 적합도를 검정할 때 코드 작성 및 결과 해석 주의사항으로 옳은 것은?`,
@@ -100,6 +104,7 @@ export const categoricalQuizzes: QuizQuestion[] = [
   {
     id: 'q-cat-05',
     topicId: 'categorical-chi-square',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 성별(2수준) × 요금제 선호도(3수준) 교차표($N = 200$)에 대해 ` + '`scipy.stats.chi2_contingency`' + String.raw`를 실행한 결과이다. 해석으로 가장 옳은 것은?`,
@@ -144,6 +149,7 @@ chi2, p, dof, expected = stats.chi2_contingency(table)`,
   {
     id: 'q-cat-06',
     topicId: 'categorical-chi-square',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`소규모 임상시험($N = 16$)의 $2 \times 2$ 교차표 ` + '`[[6, 1], [2, 7]]`' + String.raw`에 대해 ` + '`chi2_contingency`' + String.raw`와 ` + '`fisher_exact`' + String.raw`를 모두 실행한 아래 결과표의 해석으로 가장 옳은 것은?`,

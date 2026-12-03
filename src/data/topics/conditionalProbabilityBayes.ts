@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const conditionalProbabilityBayesTopic: Topic = {
   id: 'conditional-probability-bayes',
   order: 12,
+  subject: 'statistics',
   category: 'probability',
   title: '조건부 확률과 베이즈 정리',
   titleEn: "Conditional Probability, Independence & Bayes' Theorem",

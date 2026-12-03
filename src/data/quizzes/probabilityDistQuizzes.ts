@@ -4,6 +4,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-01',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '이산확률분포 4종(이항, 포아송, 기하, 초기하)의 성립 조건과 기댓값·분산에 대한 설명으로 가장 옳은 것은?',
@@ -29,6 +30,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-02',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '연속확률분포 4종(균등, 지수, 감마, 베타)의 성질과 기댓값·분산에 대한 설명으로 옳은 것은?',
@@ -54,6 +56,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-03',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '어떤 콜센터에 고객 전화가 시간당 평균 λ = 0.5건(평균 대기시간 2시간)으로 포아송 과정을 따라 걸려온다. 이미 3시간 동안 전화가 오지 않았을 때, 앞으로 2시간 이내(총 5시간 이전)에 전화가 걸려오지 않을 확률 P(X > 5 | X > 3)과 무기억성 분포의 연결로 옳은 것은?',
@@ -79,6 +82,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-04',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '확률분포 간 근사 조건에 대한 설명으로 가장 옳은 것은?',
@@ -103,6 +107,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-05',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`Python ` + '`scipy.stats`' + String.raw`의 공통 메서드(` + '`pmf`, `pdf`, `cdf`, `sf`, `ppf`, `rvs`' + String.raw`) 사용 시 주의할 점으로 옳은 것은?`,
@@ -128,6 +133,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-06',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`다음 중 Python ` + '`scipy.stats`' + String.raw` 분포 객체 생성 시 파라미터 전달이 **모두** 올바른 코드는?`,
@@ -152,6 +158,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-07',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 이항분포 $B(100, 0.02)$에 대한 포아송 근사·정규 근사 비교와 지수분포(` + '`scale=2`' + String.raw`) 실행 결과표이다. 해석으로 가장 옳은 것은?`,
@@ -193,6 +200,7 @@ export const probabilityDistQuizzes: QuizQuestion[] = [
   {
     id: 'q-dist-08',
     topicId: 'probability-distributions',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 연속확률분포(` + '`uniform`, `gamma`, `beta`' + String.raw`)의 Python ` + '`scipy.stats`' + String.raw` 요약 출력표이다. 이 결과에 대한 해석으로 옳지 **않은** 것은?`,

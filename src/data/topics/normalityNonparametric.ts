@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const normalityNonparametricTopic: Topic = {
   id: 'normality-nonparametric',
   order: 7,
+  subject: 'statistics',
   category: 'nonparametric',
   title: '정규성·등분산성 검정 및 비모수 통계',
   titleEn: 'Normality & Homogeneity of Variance Tests and Nonparametric Methods',

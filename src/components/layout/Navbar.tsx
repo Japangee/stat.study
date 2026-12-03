@@ -9,6 +9,8 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import { SubjectSwitcher } from '@/components/common/SubjectSwitcher';
+import { useSubject } from '@/context/SubjectContext';
 import { ThemeToggle } from './ThemeToggle';
 
 interface NavItem {
@@ -27,6 +29,7 @@ const NAV_ITEMS: NavItem[] = [
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { subject, setSubject } = useSubject();
 
   const linkClassName = ({ isActive }: { isActive: boolean }) =>
     [
@@ -38,7 +41,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <NavLink
           to="/"
           end
@@ -53,7 +56,7 @@ export function Navbar() {
               Stat.Study
             </span>
             <span className="hidden truncate text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">
-              통계 인증시험 학습 허브
+              통계 · Java 학습 허브
             </span>
           </div>
         </NavLink>
@@ -71,6 +74,9 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden sm:block">
+            <SubjectSwitcher value={subject} onChange={setSubject} size="sm" />
+          </div>
           <ThemeToggle />
           <button
             type="button"
@@ -91,8 +97,14 @@ export function Navbar() {
       {mobileMenuOpen && (
         <nav
           aria-label="모바일 메뉴"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950"
+          className="space-y-3 border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950"
         >
+          <div className="flex items-center justify-between gap-2 sm:hidden">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              학습 과목
+            </span>
+            <SubjectSwitcher value={subject} onChange={setSubject} size="sm" />
+          </div>
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;

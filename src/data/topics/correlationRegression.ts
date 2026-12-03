@@ -27,6 +27,7 @@ Kurtosis:                       2.265   Cond. No.                         42.1
 export const correlationRegressionTopic: Topic = {
   id: 'correlation-regression',
   order: 5,
+  subject: 'statistics',
   category: 'regression',
   title: '상관분석과 선형회귀',
   titleEn: 'Correlation & Simple / Multiple Linear Regression',

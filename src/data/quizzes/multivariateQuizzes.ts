@@ -4,6 +4,7 @@ export const multivariateQuizzes: QuizQuestion[] = [
   {
     id: 'q-multi-01',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '주성분분석(PCA)을 수행하기 전에 `StandardScaler`로 변수들을 표준화(평균 0, 분산 1)해야 하는 가장 주된 이유는 무엇인가?',
@@ -28,6 +29,7 @@ export const multivariateQuizzes: QuizQuestion[] = [
   {
     id: 'q-multi-02',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '주성분분석(PCA)에서 적정 주성분 개수(k)를 결정하는 기준(Kaiser 기준, Scree Plot, 누적기여율)에 대한 설명으로 가장 옳은 것은?',
@@ -53,6 +55,7 @@ export const multivariateQuizzes: QuizQuestion[] = [
   {
     id: 'q-multi-03',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: 'K-평균 군집분석(K-Means Clustering)의 알고리즘 특성과 한계에 대한 설명으로 옳지 **않은** 것은?',
@@ -78,6 +81,7 @@ export const multivariateQuizzes: QuizQuestion[] = [
   {
     id: 'q-multi-04',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: 'K-Means에서 엘보우 기법(Elbow Method)과 실루엣 계수(Silhouette Score)를 해석할 때 올바른 설명은?',
@@ -103,6 +107,7 @@ export const multivariateQuizzes: QuizQuestion[] = [
   {
     id: 'q-multi-05',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '차원 축소(PCA)와 군집분석(K-Means)의 비교 및 실무 조합에 대한 설명으로 옳은 것은?',
@@ -127,6 +132,7 @@ export const multivariateQuizzes: QuizQuestion[] = [
   {
     id: 'q-multi-06',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 5개의 연속형 변수를 ` + '`StandardScaler`' + String.raw`로 표준화한 뒤 ` + '`PCA()`' + String.raw`를 수행한 결과표이다. 해석으로 가장 옳은 것은?`,
@@ -170,6 +176,7 @@ pca = PCA().fit(X_scaled)`,
   {
     id: 'q-multi-07',
     topicId: 'multivariate-pca-clustering',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`표준화된 데이터에 대해 군집 수 $K = 2 \sim 5$로 ` + '`KMeans`' + String.raw`를 실행한 아래 결과표를 보고 최적 군집 수 $K$를 판단할 때 가장 옳은 것은?`,

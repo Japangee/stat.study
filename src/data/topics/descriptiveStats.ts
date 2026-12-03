@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const descriptiveStatsTopic: Topic = {
   id: 'descriptive-stats',
   order: 1,
+  subject: 'statistics',
   category: 'descriptive',
   title: '기술통계와 분포의 기초',
   titleEn: 'Descriptive Statistics & Probability Distributions',

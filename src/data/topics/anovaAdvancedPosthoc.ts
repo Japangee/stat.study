@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const anovaAdvancedPosthocTopic: Topic = {
   id: 'anova-advanced-posthoc',
   order: 8,
+  subject: 'statistics',
   category: 'comparison',
   title: '분산분석(ANOVA) 심화 및 사후검정',
   titleEn: 'Two-way ANOVA, Interaction Effects & Post-hoc Multiple Comparisons',

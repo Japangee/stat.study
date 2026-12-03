@@ -4,6 +4,7 @@ export const bayesQuizzes: QuizQuestion[] = [
   {
     id: 'q-bayes-01',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`어떤 쇼핑몰 방문자 중 모바일 접속 비율이 $P(M) = 0.60$, 모바일 접속이면서 구매까지 이어진 비율이 $P(M \cap B) = 0.18$, 전체 구매 비율이 $P(B) = 0.25$일 때, 모바일 접속자의 구매 확률 $P(B \mid M)$과 역조건부 확률 $P(M \mid B)$의 값으로 옳은 것은?`,
@@ -28,6 +29,7 @@ export const bayesQuizzes: QuizQuestion[] = [
   {
     id: 'q-bayes-02',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`확률이 양수($P(A) > 0, P(B) > 0$)인 두 사건 $A, B$에 대해 **독립사건(Independent)**과 **배반사건(Mutually Exclusive)**의 관계로 가장 옳은 것은?`,
@@ -53,6 +55,7 @@ export const bayesQuizzes: QuizQuestion[] = [
   {
     id: 'q-bayes-03',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`공장 A와 B가 전체 제품의 각각 $60\%$, $40\%$를 생산하며, 불량률은 공장 A가 $2\%$, 공장 B가 $5\%$이다. 임의로 뽑은 제품 1개가 불량품이었을 때, 이 제품이 공장 B에서 생산되었을 사후확률 $P(B \mid \text{불량})$은?`,
@@ -77,6 +80,7 @@ export const bayesQuizzes: QuizQuestion[] = [
   {
     id: 'q-bayes-04',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`베이즈 정리 $P(H \mid D) = \frac{P(D \mid H) P(H)}{P(D)}$에서 각 용어의 연결과 연속적인 베이즈 업데이트(Bayesian Updating) 원리로 옳은 것은?`,
@@ -101,6 +105,7 @@ export const bayesQuizzes: QuizQuestion[] = [
   {
     id: 'q-bayes-05',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '진단검사의 민감도(Sensitivity), 특이도(Specificity), 양성예측도(PPV), 그리고 유병률(Prevalence)의 관계에 대한 설명으로 가장 옳은 것은?',
@@ -126,6 +131,7 @@ export const bayesQuizzes: QuizQuestion[] = [
   {
     id: 'q-bayes-06',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 유입 채널(` + '`channel`' + String.raw`) × 전환 여부(` + '`converted`' + String.raw`) 교차표(` + '`N = 500`' + String.raw`)에 대해 ` + '`pandas.crosstab`' + String.raw`을 실행한 결과이다. 해석으로 가장 옳은 것은?`,
@@ -169,6 +175,7 @@ p_col = pd.crosstab(df['channel'], df['converted'], normalize='columns')`,
   {
     id: 'q-bayes-07',
     topicId: 'conditional-probability-bayes',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`아래는 동일한 진단 키트(민감도 ` + '`0.95`' + String.raw`, 특이도 ` + '`0.95`' + String.raw`)에 대해 집단 유병률과 2차 재검사 여부에 따른 양성예측도(` + '`PPV`' + String.raw`)를 산출한 표이다. 해석으로 가장 옳은 것은?`,

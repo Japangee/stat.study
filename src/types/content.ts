@@ -1,3 +1,7 @@
+export type Subject = 'statistics' | 'java';
+
+export type SubjectFilter = 'all' | Subject;
+
 export type TopicCategory =
   | 'descriptive'
   | 'estimation'
@@ -10,7 +14,10 @@ export type TopicCategory =
   | 'probability'
   | 'multivariate'
   | 'timeseries'
-  | 'quality';
+  | 'quality'
+  | 'java-memory'
+  | 'java-oop'
+  | 'java-exception';
 
 export type PythonLibrary =
   | 'scipy'
@@ -19,6 +26,10 @@ export type PythonLibrary =
   | 'numpy'
   | 'pingouin'
   | 'sklearn';
+
+export type JavaLibrary = 'java-core' | 'java-17' | 'java-io';
+
+export type CodeLibrary = PythonLibrary | JavaLibrary;
 
 export interface FormulaVariable {
   symbol: string;
@@ -42,10 +53,19 @@ export interface PythonSnippet {
   notes?: string[];
 }
 
+export interface JavaSnippet {
+  id: string;
+  title: string;
+  library: JavaLibrary;
+  description?: string;
+  code: string;
+  notes?: string[];
+}
+
 export interface ResultTableExample {
   id: string;
   title: string;
-  sourceLibrary: PythonLibrary;
+  sourceLibrary: CodeLibrary;
   description?: string;
   columns: string[];
   rows: (string | number)[][];
@@ -82,16 +102,52 @@ export interface TopicPythonSection {
   resultTables: ResultTableExample[];
 }
 
+export interface TopicJavaSection {
+  snippets: JavaSnippet[];
+  resultTables: ResultTableExample[];
+}
+
+export interface PracticeTestCase {
+  id: string;
+  name: string;
+  input: string;
+  expectedOutput: string;
+  scenario: string;
+}
+
+export interface PracticeValidationRule {
+  id: string;
+  label: string;
+  pattern: string;
+  flags?: string;
+  feedback: string;
+}
+
+export interface PracticeMission {
+  id: string;
+  title: string;
+  difficulty?: QuizDifficulty;
+  description: string;
+  starterCode: string;
+  testCases: PracticeTestCase[];
+  validationRules: PracticeValidationRule[];
+  solutionCode: string;
+  solutionExplanation: string;
+}
+
 export interface Topic {
   id: string;
   order: number;
+  subject: Subject;
   category: TopicCategory;
   title: string;
   titleEn: string;
   summary: string;
   tags: string[];
   theory: TopicTheorySection;
-  python: TopicPythonSection;
+  python?: TopicPythonSection;
+  java?: TopicJavaSection;
+  practiceMissions?: PracticeMission[];
 }
 
 export type QuizQuestionType = 'theory' | 'output-interpretation';
@@ -101,6 +157,7 @@ export type QuizDifficulty = 'basic' | 'intermediate' | 'advanced';
 export interface QuizQuestion {
   id: string;
   topicId: string;
+  subject: Subject;
   type: QuizQuestionType;
   difficulty: QuizDifficulty;
   question: string;

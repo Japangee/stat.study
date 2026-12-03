@@ -32,7 +32,7 @@ export function CategoryFilter({
           type="search"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="단원명, 키워드(예: t-test, ANOVA, VIF, p-value), 라이브러리 검색..."
+          placeholder="단원명, 키워드(예: t-test, ANOVA, String Pool, record, try-with-resources), 라이브러리 검색..."
           aria-label="단원 및 키워드 검색"
           className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition-colors focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-sky-400"
         />

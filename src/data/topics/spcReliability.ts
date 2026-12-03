@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const spcReliabilityTopic: Topic = {
   id: 'spc-reliability',
   order: 15,
+  subject: 'statistics',
   category: 'quality',
   title: '통계적 공정관리(SPC) 및 신뢰성 기초',
   titleEn: 'Statistical Process Control (SPC) & Reliability Basics',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   clearAllWrongAnswers,
+  clearWrongAnswersByIds,
   recordQuizAnswer,
   removeWrongAnswer,
 } from '@/utils/quizState';
@@ -56,15 +57,19 @@ describe('quizState helpers', () => {
     expect(removed.quizStats.totalCorrect).toBe(2);
   });
 
-  it('removes a single wrong answer and clears all wrong answers', () => {
+  it('removes a single wrong answer, clears by IDs, and clears all wrong answers', () => {
     let state = createDefaultStudyState('dark');
     state = recordQuizAnswer(state, { questionId: 'q-a', selectedIndex: 0, isCorrect: false });
     state = recordQuizAnswer(state, { questionId: 'q-b', selectedIndex: 1, isCorrect: false });
+    state = recordQuizAnswer(state, { questionId: 'q-c', selectedIndex: 2, isCorrect: false });
 
     const afterSingleRemove = removeWrongAnswer(state, 'q-a');
-    expect(Object.keys(afterSingleRemove.wrongAnswers)).toEqual(['q-b']);
+    expect(Object.keys(afterSingleRemove.wrongAnswers)).toEqual(['q-b', 'q-c']);
 
-    const afterClear = clearAllWrongAnswers(afterSingleRemove);
+    const afterScopedClear = clearWrongAnswersByIds(afterSingleRemove, ['q-c']);
+    expect(Object.keys(afterScopedClear.wrongAnswers)).toEqual(['q-b']);
+
+    const afterClear = clearAllWrongAnswers(afterScopedClear);
     expect(afterClear.wrongAnswers).toEqual({});
   });
 });

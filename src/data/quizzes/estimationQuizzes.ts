@@ -4,6 +4,7 @@ export const estimationQuizzes: QuizQuestion[] = [
   {
     id: 'q-est-01',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`모집단 표준편차 $\sigma$가 유한할 때, 표본 크기 $n$을 $25$에서 $100$으로 $4$배 늘리면 표본평균의 표준오차($\text{SE}$)는 어떻게 변하는가?`,
@@ -28,6 +29,7 @@ export const estimationQuizzes: QuizQuestion[] = [
   {
     id: 'q-est-02',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '동일한 표본 데이터에서 신뢰수준을 95%에서 99%로 높였을 때 나타나는 변화로 옳은 것은?',
@@ -51,6 +53,7 @@ export const estimationQuizzes: QuizQuestion[] = [
   {
     id: 'q-est-03',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '모평균에 대한 95% 신뢰구간이 (48.2, 53.8)로 계산되었을 때, 통계적으로 가장 올바른 해석은?',
@@ -74,6 +77,7 @@ export const estimationQuizzes: QuizQuestion[] = [
   {
     id: 'q-est-04',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 Python 신뢰구간 산출 코드와 결과표를 바탕으로 모평균에 대한 가설 $H_0: \mu = 100$을 유의수준 $\alpha = 0.05$(양측)로 검정할 때 올바른 결론은?`,
@@ -117,6 +121,7 @@ ci_99 = stats.t.interval(confidence=0.99, df=15, loc=103.5, scale=6.0 / np.sqrt(
   {
     id: 'q-est-05',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '중심극한정리(Central Limit Theorem, CLT)에 대한 설명으로 가장 옳은 것은?',
@@ -141,6 +146,7 @@ ci_99 = stats.t.interval(confidence=0.99, df=15, loc=103.5, scale=6.0 / np.sqrt(
   {
     id: 'q-est-06',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`모표준편차 $\sigma = 20$인 공정에서 모평균 $\mu$의 95% 신뢰구간 오차한계(Margin of Error)를 $E \le 4$ 이하로 유지하고자 할 때 필요한 최소 표본 크기는? (단, $z_{0.025} = 1.96$ 사용)`,
@@ -165,6 +171,7 @@ ci_99 = stats.t.interval(confidence=0.99, df=15, loc=103.5, scale=6.0 / np.sqrt(
   {
     id: 'q-est-07',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`모분산 $\sigma^2$을 모를 때 표본 크기 $n = 12$로 모평균의 신뢰구간을 구하는 상황과 ` + '`scipy.stats.t.interval`' + String.raw` 호출에 대한 설명으로 옳은 것은?`,
@@ -189,6 +196,7 @@ ci_99 = stats.t.interval(confidence=0.99, df=15, loc=103.5, scale=6.0 / np.sqrt(
   {
     id: 'q-est-08',
     topicId: 'estimation-ci',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 소표본($n = 20$, 성공 $k = 1$건, $\hat{p} = 0.05$)에서 ` + '`proportion_confint`' + String.raw`로 모비율 95% 신뢰구간을 계산한 결과이다. 해석으로 가장 옳은 것은?`,

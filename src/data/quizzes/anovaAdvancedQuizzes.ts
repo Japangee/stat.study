@@ -4,6 +4,7 @@ export const anovaAdvancedQuizzes: QuizQuestion[] = [
   {
     id: 'q-anova2-01',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`요인 A(3수준)와 요인 B(4수준)로 구성된 균형 이원배치 분산분석(총 관측치 $N = 60$, 셀당 $n = 5$)을 수행할 때, 총 변동 분해 및 각 항의 자유도($df$)로 옳은 것은?`,
@@ -28,6 +29,7 @@ export const anovaAdvancedQuizzes: QuizQuestion[] = [
   {
     id: 'q-anova2-02',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '이원배치 분산분석(Two-way ANOVA)에서 교호작용(Interaction Effect)의 의미와 해석 원칙으로 가장 옳은 것은?',
@@ -53,6 +55,7 @@ export const anovaAdvancedQuizzes: QuizQuestion[] = [
   {
     id: 'q-anova2-03',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`5개 집단의 평균을 비교하기 위해 사후검정 보정 없이 가능한 모든 쌍에 대해 유의수준 $\alpha = 0.05$의 독립표본 $t$-검정을 반복 수행할 때 발생하는 문제와 Bonferroni 보정 기준은?`,
@@ -77,6 +80,7 @@ export const anovaAdvancedQuizzes: QuizQuestion[] = [
   {
     id: 'q-anova2-04',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '상황별 사후검정(Post-hoc Test) 방법 선택에 대한 설명으로 가장 옳은 것은?',
@@ -101,6 +105,7 @@ export const anovaAdvancedQuizzes: QuizQuestion[] = [
   {
     id: 'q-anova2-05',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`Python ` + '`statsmodels`' + String.raw`로 이원배치 분산분석을 수행할 때 formula 문법과 ` + '`anova_lm`' + String.raw`의 ` + '`typ`' + String.raw` 인자에 대한 설명으로 옳은 것은?`,
@@ -124,6 +129,7 @@ export const anovaAdvancedQuizzes: QuizQuestion[] = [
   {
     id: 'q-anova2-06',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`아래는 학습방식(` + '`method`' + String.raw`) × 수준(` + '`level`' + String.raw`)에 따른 시험 점수(` + '`N = 24`' + String.raw`)의 ` + '`anova_lm(model, typ=2)`' + String.raw` 결과표이다. 해석으로 가장 옳은 것은?`,
@@ -166,6 +172,7 @@ print(anova_lm(model, typ=2))`,
   {
     id: 'q-anova2-07',
     topicId: 'anova-advanced-posthoc',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`3개 집단(A, B, C)에 대해 ` + '`pairwise_tukeyhsd(..., alpha=0.05)`' + String.raw`를 실행한 아래 결과표를 보고 내릴 수 있는 해석으로 옳은 것은?`,
