@@ -5,7 +5,9 @@ export type TopicCategory =
   | 'comparison'
   | 'regression'
   | 'categorical'
-  | 'nonparametric';
+  | 'nonparametric'
+  | 'classification'
+  | 'probability';
 
 export type PythonLibrary =
   | 'scipy'
