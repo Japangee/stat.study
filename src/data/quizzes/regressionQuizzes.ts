@@ -4,6 +4,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-01',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '다중선형회귀 모형에 설명력이 거의 없는 무의미한 독립변수를 계속 추가할 때, 결정계수(R²)와 수정 결정계수(Adj. R²)의 변화로 옳은 것은?',
@@ -28,6 +29,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-02',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`다중공선성(Multicollinearity) 진단을 위해 분산팽창계수($\text{VIF}_j$)를 계산한 결과 $\text{VIF}_1 = 12.5$가 나왔다. 이 수치의 계산식과 모형에 미치는 영향으로 옳은 것은?`,
@@ -52,6 +54,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-03',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '두 변수 X와 Y 사이에 완벽한 2차 함수 관계 Y = X² (X ∈ [-5, 5])가 성립할 때, 피어슨 상관계수 r에 대한 설명으로 가장 적절한 것은?',
@@ -75,6 +78,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-04',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 ` + '`statsmodels`' + String.raw` OLS 회귀 결과표에서 유의수준 $\alpha = 0.05$ 기준으로 통계적으로 유의한 독립변수, 회귀계수 해석, 그리고 모형 전체의 유의성으로 옳은 것은?`,
@@ -113,6 +117,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-05',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`다음은 OLS 회귀분석의 잔차 진단 지표 출력 결과이다. 이 결과에 대한 해석으로 가장 옳은 것은?`,
@@ -152,6 +157,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-06',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`Python ` + '`statsmodels`' + String.raw`로 회귀모형을 적합할 때 ` + '`sm.OLS(y, X)`' + String.raw`와 ` + '`ols("y ~ x1 + x2", data=df)`' + String.raw`의 차이 및 주의사항으로 옳은 것은?`,
@@ -175,6 +181,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-07',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '여름철 기온이 높아질수록 아이스크림 판매량과 익사 사고 건수 사이에 피어슨 상관계수 r = 0.86이 관측되었다. 이와 상관분석(Pearson vs Spearman)에 대한 설명으로 가장 옳은 것은?',
@@ -198,6 +205,7 @@ export const regressionQuizzes: QuizQuestion[] = [
   {
     id: 'q-reg-08',
     topicId: 'correlation-regression',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`두 다중회귀 모형(Model A vs Model B, 동일 데이터 $n = 30$)의 ` + '`statsmodels`' + String.raw` 요약 지표 비교표를 보고 모형을 선택할 때 가장 옳은 판단은?`,

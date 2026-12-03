@@ -6,54 +6,68 @@ import {
   TOPIC_CATEGORIES,
   filterQuizzes,
   filterTopics,
+  getCategoryMeta,
   getTopicById,
 } from '@/data';
 import { FLOWCHART_NODES, FLOWCHART_ROOT_ID } from '@/data/flowchart';
+import { evaluateMissionCode } from '@/utils/missionEvaluator';
 
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 describe('content data integrity', () => {
-  it('contains at least 15 topics with unique kebab-case IDs and sequential orders', () => {
-    expect(TOPICS.length).toBeGreaterThanOrEqual(15);
+  it('contains at least 15 statistics topics and 3 java topics with unique kebab-case IDs and sequential orders per subject', () => {
+    const statTopics = filterTopics({ subject: 'statistics' });
+    const javaTopics = filterTopics({ subject: 'java' });
+
+    expect(statTopics.length).toBeGreaterThanOrEqual(15);
+    expect(javaTopics.length).toBeGreaterThanOrEqual(3);
+    expect(TOPICS.length).toBe(statTopics.length + javaTopics.length);
 
     const topicIds = new Set<string>();
-    const orders = new Set<number>();
     const validCategories = new Set(TOPIC_CATEGORIES.map((c) => c.id));
 
-    for (let idx = 0; idx < TOPICS.length; idx += 1) {
-      const topic = TOPICS[idx];
-      expect(topic).toBeDefined();
-      if (!topic) continue;
+    for (const group of [statTopics, javaTopics]) {
+      const orders = new Set<number>();
+      for (let idx = 0; idx < group.length; idx += 1) {
+        const topic = group[idx];
+        expect(topic).toBeDefined();
+        if (!topic) continue;
 
-      expect(topic.id).toMatch(KEBAB_CASE_REGEX);
-      expect(topicIds.has(topic.id)).toBe(false);
-      topicIds.add(topic.id);
+        expect(topic.id).toMatch(KEBAB_CASE_REGEX);
+        expect(topicIds.has(topic.id)).toBe(false);
+        topicIds.add(topic.id);
 
-      expect(orders.has(topic.order)).toBe(false);
-      expect(topic.order).toBe(idx + 1);
-      orders.add(topic.order);
+        expect(orders.has(topic.order)).toBe(false);
+        expect(topic.order).toBe(idx + 1);
+        orders.add(topic.order);
 
-      expect(validCategories.has(topic.category)).toBe(true);
-      expect(topic.title.trim().length).toBeGreaterThan(0);
-      expect(topic.titleEn.trim().length).toBeGreaterThan(0);
-      expect(topic.summary.trim().length).toBeGreaterThan(0);
+        expect(validCategories.has(topic.category)).toBe(true);
+        expect(getCategoryMeta(topic.category)?.subject).toBe(topic.subject);
+        expect(topic.title.trim().length).toBeGreaterThan(0);
+        expect(topic.titleEn.trim().length).toBeGreaterThan(0);
+        expect(topic.summary.trim().length).toBeGreaterThan(0);
+      }
     }
   });
 
-  it('has valid non-empty theory formulas, examTraps (>=3), nuanceComparisons (>=2), and unique IDs per topic', () => {
+  it('has valid theory sections, examTraps (>=3), nuanceComparisons (>=2), code sections, and practiceMissions', () => {
     const formulaIds = new Set<string>();
     const trapIds = new Set<string>();
     const comparisonIds = new Set<string>();
     const snippetIds = new Set<string>();
     const tableIds = new Set<string>();
+    const missionIds = new Set<string>();
 
     for (const topic of TOPICS) {
       expect(topic.theory.overview.trim().length).toBeGreaterThan(0);
       expect(topic.theory.keyPoints.length).toBeGreaterThan(0);
-      expect(topic.theory.formulas.length).toBeGreaterThan(0);
       expect(topic.theory.assumptions.length).toBeGreaterThan(0);
       expect(topic.theory.examTraps.length).toBeGreaterThanOrEqual(3);
       expect(topic.theory.nuanceComparisons.length).toBeGreaterThanOrEqual(2);
+
+      if (topic.subject === 'statistics') {
+        expect(topic.theory.formulas.length).toBeGreaterThan(0);
+      }
 
       for (const formula of topic.theory.formulas) {
         expect(formula.id).toMatch(KEBAB_CASE_REGEX);
@@ -88,32 +102,66 @@ describe('content data integrity', () => {
         expect(comparison.whenToUse.trim().length).toBeGreaterThan(0);
       }
 
-      expect(topic.python.snippets.length).toBeGreaterThan(0);
-      for (const snippet of topic.python.snippets) {
-        expect(snippet.id).toMatch(KEBAB_CASE_REGEX);
-        expect(snippetIds.has(snippet.id)).toBe(false);
-        snippetIds.add(snippet.id);
-        expect(snippet.code.trim().length).toBeGreaterThan(0);
+      const codeSection = topic.subject === 'statistics' ? topic.python : topic.java;
+      expect(codeSection).toBeDefined();
+      if (codeSection) {
+        expect(codeSection.snippets.length).toBeGreaterThan(0);
+        for (const snippet of codeSection.snippets) {
+          expect(snippet.id).toMatch(KEBAB_CASE_REGEX);
+          expect(snippetIds.has(snippet.id)).toBe(false);
+          snippetIds.add(snippet.id);
+          expect(snippet.code.trim().length).toBeGreaterThan(0);
+        }
+
+        expect(codeSection.resultTables.length).toBeGreaterThan(0);
+        for (const table of codeSection.resultTables) {
+          expect(table.id).toMatch(KEBAB_CASE_REGEX);
+          expect(tableIds.has(table.id)).toBe(false);
+          tableIds.add(table.id);
+          expect(table.columns.length).toBeGreaterThan(0);
+          expect(table.rows.length).toBeGreaterThan(0);
+          expect(table.interpretationPoints.length).toBeGreaterThan(0);
+
+          for (const row of table.rows) {
+            expect(row.length).toBe(table.columns.length);
+          }
+        }
       }
 
-      expect(topic.python.resultTables.length).toBeGreaterThan(0);
-      for (const table of topic.python.resultTables) {
-        expect(table.id).toMatch(KEBAB_CASE_REGEX);
-        expect(tableIds.has(table.id)).toBe(false);
-        tableIds.add(table.id);
-        expect(table.columns.length).toBeGreaterThan(0);
-        expect(table.rows.length).toBeGreaterThan(0);
-        expect(table.interpretationPoints.length).toBeGreaterThan(0);
+      if (topic.subject === 'java') {
+        expect(topic.practiceMissions).toBeDefined();
+        expect(topic.practiceMissions?.length ?? 0).toBeGreaterThanOrEqual(1);
+      }
 
-        for (const row of table.rows) {
-          expect(row.length).toBe(table.columns.length);
+      for (const mission of topic.practiceMissions ?? []) {
+        expect(mission.id).toMatch(KEBAB_CASE_REGEX);
+        expect(missionIds.has(mission.id)).toBe(false);
+        missionIds.add(mission.id);
+        expect(mission.title.trim().length).toBeGreaterThan(0);
+        expect(mission.description.trim().length).toBeGreaterThan(0);
+        expect(mission.starterCode.trim().length).toBeGreaterThan(0);
+        expect(mission.testCases.length).toBeGreaterThanOrEqual(1);
+        expect(mission.validationRules.length).toBeGreaterThanOrEqual(1);
+        expect(mission.solutionCode.trim().length).toBeGreaterThan(0);
+        expect(mission.solutionExplanation.trim().length).toBeGreaterThan(0);
+
+        for (const rule of mission.validationRules) {
+          expect(rule.id).toMatch(KEBAB_CASE_REGEX);
+          expect(() => new RegExp(rule.pattern, rule.flags ?? 'm')).not.toThrow();
         }
+
+        const starterReport = evaluateMissionCode(mission.starterCode, mission.validationRules);
+        expect(starterReport.allPassed).toBe(false);
+
+        const solutionReport = evaluateMissionCode(mission.solutionCode, mission.validationRules);
+        expect(solutionReport.allPassed).toBe(true);
       }
     }
   });
 
-  it('contains valid 5-option quizzes with 1:1 optionExplanations, valid topicId references, and KaTeX formulas', () => {
-    expect(QUIZZES.length).toBeGreaterThanOrEqual(105);
+  it('contains valid 5-option quizzes with 1:1 optionExplanations, valid topicId & subject references, and KaTeX formulas', () => {
+    expect(QUIZZES.length).toBeGreaterThanOrEqual(130);
+    expect(filterQuizzes({ subject: 'java' }).length).toBeGreaterThanOrEqual(24);
 
     const quizIds = new Set<string>();
     const quizTableIds = new Set<string>();
@@ -123,7 +171,9 @@ describe('content data integrity', () => {
       expect(quizIds.has(question.id)).toBe(false);
       quizIds.add(question.id);
 
-      expect(getTopicById(question.topicId)).toBeDefined();
+      const topic = getTopicById(question.topicId);
+      expect(topic).toBeDefined();
+      expect(topic?.subject).toBe(question.subject);
       expect(question.question.trim().length).toBeGreaterThan(0);
       expect(question.explanation.trim().length).toBeGreaterThan(0);
       expect(question.options).toHaveLength(5);
@@ -168,8 +218,22 @@ describe('content data integrity', () => {
     }
   });
 
-  it('supports category and keyword topic filtering and quiz filtering', () => {
+  it('supports subject, category, and keyword topic filtering and quiz filtering', () => {
     expect(filterTopics({ category: 'all' })).toHaveLength(TOPICS.length);
+    expect(filterTopics({ subject: 'java' }).map((t) => t.id)).toEqual([
+      'java-types-memory',
+      'java-oop-modern17',
+      'java-exceptions-resources',
+    ]);
+    expect(filterTopics({ category: 'java-memory' }).map((t) => t.id)).toEqual([
+      'java-types-memory',
+    ]);
+    expect(filterTopics({ category: 'java-oop' }).map((t) => t.id)).toEqual([
+      'java-oop-modern17',
+    ]);
+    expect(filterTopics({ category: 'java-exception' }).map((t) => t.id)).toEqual([
+      'java-exceptions-resources',
+    ]);
     expect(filterTopics({ category: 'regression' }).map((t) => t.id)).toEqual([
       'correlation-regression',
       'regression-diagnostics-selection',
@@ -202,9 +266,12 @@ describe('content data integrity', () => {
     expect(filterTopics({ query: 'ANOVA' }).map((t) => t.id)).toContain(
       'anova-advanced-posthoc',
     );
+    expect(filterTopics({ query: 'String Pool' }).map((t) => t.id)).toContain(
+      'java-types-memory',
+    );
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
 
-    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(30);
+    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(36);
   });
 
   it('validates hypothesis test flowchart graph references, acyclicity, and topic links', () => {

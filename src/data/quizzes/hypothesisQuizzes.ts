@@ -4,6 +4,7 @@ export const hypothesisQuizzes: QuizQuestion[] = [
   {
     id: 'q-hyp-01',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`가설검정에서 $p\text{-value} = 0.024$가 산출되었을 때, 이에 대한 가장 정확한 정의는?`,
@@ -27,6 +28,7 @@ export const hypothesisQuizzes: QuizQuestion[] = [
   {
     id: 'q-hyp-02',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '정상 부품(H₀: 양품)을 불량품(H₁: 불량)으로 잘못 판정하여 폐기하는 오류와, 이를 줄이기 위한 조치의 연결이 옳은 것은?',
@@ -50,6 +52,7 @@ export const hypothesisQuizzes: QuizQuestion[] = [
   {
     id: 'q-hyp-03',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '표본 크기 n과 유의수준 α가 고정된 상태에서, 검정력(Statistical Power, 1 - β)이 커지는 조건으로 옳은 것은?',
@@ -74,6 +77,7 @@ export const hypothesisQuizzes: QuizQuestion[] = [
   {
     id: 'q-hyp-04',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 ` + '`statsmodels`' + String.raw` 검정력 분석 코드의 출력 결과표를 보고, 검정력 $0.80$ 이상을 확보하기 위한 최소 설계로 옳은 것은?`,
@@ -119,6 +123,7 @@ for n in [30, 50, 64, 80]:
   {
     id: 'q-hyp-05',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '가설 설정 원칙과 귀무가설 기각 불가(p ≥ α) 시 해석으로 가장 옳은 것은?',
@@ -142,6 +147,7 @@ for n in [30, 50, 64, 80]:
   {
     id: 'q-hyp-06',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`신규 앱 UI의 클릭률 개선 테스트에서 표본 크기 $n = 200,000$명인 초대형 실험을 수행한 결과, 클릭률 차이 $0.05\%$p에 대해 $p = 0.0002 < 0.05$가 산출되었다. 이에 대한 가장 타당한 판단은?`,
@@ -165,6 +171,7 @@ for n in [30, 50, 64, 80]:
   {
     id: 'q-hyp-07',
     topicId: 'hypothesis-testing',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 ` + '`scipy.stats`' + String.raw` 코드와 실행 결과표를 보고 내릴 수 있는 해석으로 옳은 것은? (유의수준 $\alpha = 0.05$)`,

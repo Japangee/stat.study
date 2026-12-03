@@ -36,51 +36,53 @@ export function TheoryTab({ theory }: TheoryTabProps) {
         </ul>
       </section>
 
-      <section className="space-y-4">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-slate-100">
-          <Sigma className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-          <h2>핵심 수식 (Core Formulas)</h2>
-        </div>
+      {theory.formulas.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-slate-100">
+            <Sigma className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+            <h2>핵심 수식 (Core Formulas)</h2>
+          </div>
 
-        <div className="space-y-4">
-          {theory.formulas.map((formula) => (
-            <article
-              key={formula.id}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
-            >
-              <h3 className="text-sm font-semibold text-slate-900 sm:text-base dark:text-slate-100">
-                {formula.label}
-              </h3>
+          <div className="space-y-4">
+            {theory.formulas.map((formula) => (
+              <article
+                key={formula.id}
+                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              >
+                <h3 className="text-sm font-semibold text-slate-900 sm:text-base dark:text-slate-100">
+                  {formula.label}
+                </h3>
 
-              <div className="mt-3">
-                <MathBlock latex={formula.latex} />
-              </div>
-
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                <MathText text={formula.description} />
-              </p>
-
-              {formula.variables && formula.variables.length > 0 && (
-                <div className="mt-3 rounded-lg border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    기호 설명
-                  </div>
-                  <dl className="mt-1.5 grid gap-1.5 text-xs sm:grid-cols-2">
-                    {formula.variables.map((variable) => (
-                      <div key={variable.symbol} className="flex items-center gap-2">
-                        <dt className="shrink-0 font-semibold text-slate-900 dark:text-slate-100">
-                          <MathBlock latex={variable.symbol} displayMode={false} />
-                        </dt>
-                        <dd className="text-slate-600 dark:text-slate-300">{variable.meaning}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                <div className="mt-3">
+                  <MathBlock latex={formula.latex} />
                 </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
+
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <MathText text={formula.description} />
+                </p>
+
+                {formula.variables && formula.variables.length > 0 && (
+                  <div className="mt-3 rounded-lg border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      기호 설명
+                    </div>
+                    <dl className="mt-1.5 grid gap-1.5 text-xs sm:grid-cols-2">
+                      {formula.variables.map((variable) => (
+                        <div key={variable.symbol} className="flex items-center gap-2">
+                          <dt className="shrink-0 font-semibold text-slate-900 dark:text-slate-100">
+                            <MathBlock latex={variable.symbol} displayMode={false} />
+                          </dt>
+                          <dd className="text-slate-600 dark:text-slate-300">{variable.meaning}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-900/60 dark:bg-amber-950/25">
         <div className="flex items-center gap-2 text-sm font-semibold text-amber-900 dark:text-amber-200">

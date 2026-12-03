@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const probabilityDistributionsTopic: Topic = {
   id: 'probability-distributions',
   order: 11,
+  subject: 'statistics',
   category: 'probability',
   title: '주요 이산·연속 확률분포',
   titleEn: 'Discrete & Continuous Probability Distributions',

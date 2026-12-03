@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const hypothesisTestingTopic: Topic = {
   id: 'hypothesis-testing',
   order: 3,
+  subject: 'statistics',
   category: 'hypothesis',
   title: '가설검정의 원리',
   titleEn: 'Principles of Hypothesis Testing & Statistical Power',

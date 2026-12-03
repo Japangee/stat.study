@@ -5,7 +5,7 @@ import { correlationRegressionTopic } from '@/data/topics/correlationRegression'
 
 describe('OutputTable', () => {
   it('renders columns, rows, and interpretation points for OLS result table', () => {
-    const example = correlationRegressionTopic.python.resultTables[0];
+    const example = correlationRegressionTopic.python?.resultTables[0];
     expect(example).toBeDefined();
     if (!example) return;
 

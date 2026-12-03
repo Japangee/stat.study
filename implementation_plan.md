@@ -44,6 +44,16 @@
   14. **시계열 분석 기초:** 정상성 조건과 차분, ADF 단위근 검정(귀무가설 방향 주의), ACF·PACF 절단 패턴을 통한 AR·MA·ARMA·ARIMA 차수 식별 (`statsmodels` `adfuller`, `acf`, `pacf`, `ARIMA`)
   15. **통계적 공정관리(SPC) 및 신뢰성 기초:** 우연원인 vs 이상원인, 계량형($\bar{X}-R$)·계수형($p, np, c, u$) 관리도 선택, 관리한계선(UCL/LCL) vs 규격한계선(USL/LSL), 공정능력지수($C_p, C_{pk}$), 와이블 분포 형상모수와 욕조곡선 (`numpy`/`pandas` 관리한계 및 $C_p, C_{pk}$ 산출)
 
+### 멀티 과목 확장: Java 17+ 학습 트랙 & `CodeSandbox`
+- **멀티 과목 전환 구조 (`subject: 'statistics' | 'java'`):**
+  - 상단 바 및 위키·퀴즈 화면에 `[전체 / 통계 / Java]` 전환 필터를 제공하여 단원, 퀴즈, 오답노트를 과목별로 분리 탐색/학습
+- **실습 미션 & `CodeSandbox` (`src/components/practice/CodeSandbox.tsx`):**
+  - 단원 상세 페이지 `[실습 미션]` 탭에서 경량 Java 구문 강조 에디터(`localStorage` 자동 임시 저장), `[코드 점검(Test Check)]`(정규식 기반 핵심 구현 검증), `[컴파일러에서 실제 실행]`(클립보드 복사 + OneCompiler Java 새 탭 연동), `[모범 답안 보기]` 토글 제공
+- **Java Track 1 (시드 단원 1 ~ 3단원):**
+  1. **Java 기본 타입, 참조와 메모리 구조 (Stack/Heap & String Pool):** Primitive vs Wrapper 캐시(`-128~127`), String 불변성과 String Pool, Pass-by-Value 참조 복사, `StringBuilder`·`BigDecimal`
+  2. **객체지향 설계와 Java 17+ 모던 문법 (`record`, `sealed class`, 합성):** 합성(Composition) vs 상속(Inheritance), `record` 얕은 불변성 및 Compact Constructor 방어적 복사(`List.copyOf`), `sealed interface`/`class`와 `permits` 계층 제어
+  3. **예외 처리 전략과 리소스 관리 (`Checked/Unchecked`, `try-with-resources`):** `Throwable` 계층, Checked vs Unchecked 선택 기준, `finally` 반환/예외 덮어쓰기 함정, `AutoCloseable` LIFO 해제 및 `getSuppressed()` 억제 예외 보존
+
 ### 후속 기능 확장 범위 (Phase 5 ~ Phase 6)
 - **Phase 5: 학습 진도 트래커 & 개인 메모**
   - 단원별 이해도 상태(`미학습` / `복습 필요` / `완료`) 토글 및 홈 대시보드 진도율 시각화

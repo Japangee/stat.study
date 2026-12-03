@@ -4,6 +4,7 @@ export const comparisonQuizzes: QuizQuestion[] = [
   {
     id: 'q-comp-01',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '동일한 피험자 20명을 대상으로 다이어트 프로그램 전후 체중 변화의 평균 차이를 검정하려 할 때 가장 적합한 검정 방법은?',
@@ -27,6 +28,7 @@ export const comparisonQuizzes: QuizQuestion[] = [
   {
     id: 'q-comp-02',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '3개 이상의 집단 평균을 비교할 때 독립표본 t-검정을 여러 번 반복 수행하지 않고 일원배치 ANOVA를 사용하는 가장 주된 이유는?',
@@ -51,6 +53,7 @@ export const comparisonQuizzes: QuizQuestion[] = [
   {
     id: 'q-comp-03',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`두 독립 집단에 대해 ` + '`scipy.stats.levene`' + String.raw` 등분산 검정을 수행한 결과 ` + '`p = 0.012`' + String.raw`가 나왔을 때, 다음 단계로 옳은 선택은?`,
@@ -74,6 +77,7 @@ export const comparisonQuizzes: QuizQuestion[] = [
   {
     id: 'q-comp-04',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: '아래 독립표본 검정 코드와 결과표를 보고 유의수준 α = 0.05에서 내릴 수 있는 결론으로 옳은 것은?',
@@ -117,6 +121,7 @@ t_neq, p_neq = stats.ttest_ind(group_a, group_b, equal_var=False)`,
   {
     id: 'q-comp-05',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`4개 지점(총 관측치 $N = 24$)의 매출에 대한 일원배치 ANOVA 분산분석표에서 빈칸 (가) ` + '`F`' + String.raw` 값과 효과크기 $\eta^2$, 그리고 유의성 판단으로 옳은 것은?`,
@@ -156,6 +161,7 @@ t_neq, p_neq = stats.ttest_ind(group_a, group_b, equal_var=False)`,
   {
     id: 'q-comp-06',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`단일표본·독립표본·대응표본 $t$-검정의 원리와 ` + '`scipy.stats`' + String.raw` 함수 사용에 대한 설명으로 옳은 것은?`,
@@ -180,6 +186,7 @@ t_neq, p_neq = stats.ttest_ind(group_a, group_b, equal_var=False)`,
   {
     id: 'q-comp-07',
     topicId: 'group-mean-comparison',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '일원배치 ANOVA의 가정(독립성·정규성·등분산성)이 위배되었을 때 선택할 수 있는 대안으로 가장 적절한 것은?',

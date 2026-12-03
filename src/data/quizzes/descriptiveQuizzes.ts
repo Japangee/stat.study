@@ -4,6 +4,7 @@ export const descriptiveQuizzes: QuizQuestion[] = [
   {
     id: 'q-desc-01',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`표본분산 $s^2$을 계산할 때 분모에 표본 크기 $n$ 대신 $n-1$을 사용하는(Bessel's Correction) 가장 주된 이유는 무엇인가?`,
@@ -28,6 +29,7 @@ export const descriptiveQuizzes: QuizQuestion[] = [
   {
     id: 'q-desc-02',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`오른쪽 꼬리가 긴(양의 왜도, $g_1 > 0$) 소득 분포에서 중심경향치의 일반적인 크기 순서로 옳은 것은?`,
@@ -51,6 +53,7 @@ export const descriptiveQuizzes: QuizQuestion[] = [
   {
     id: 'q-desc-03',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`어떤 시험 점수가 정규분포 $N(70, 10^2)$을 따를 때, 점수 $85$점에 해당하는 표준화 점수($Z$-score)와 위치 해석으로 옳은 것은?`,
@@ -75,6 +78,7 @@ export const descriptiveQuizzes: QuizQuestion[] = [
   {
     id: 'q-desc-04',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 Python 코드와 실행 결과표를 보고 내릴 수 있는 해석으로 가장 옳은 것은? (유의수준 $\alpha = 0.05$)`,
@@ -123,6 +127,7 @@ stat_w, p_val = stats.shapiro(data)`,
   {
     id: 'q-desc-05',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '극단적인 이상치(Outlier)가 포함된 고객 구매액 데이터와 명목형 결제수단 변수(카드/현금/간편결제)를 각각 요약할 때, 가장 적절한 통계량 조합은?',
@@ -147,6 +152,7 @@ stat_w, p_val = stats.shapiro(data)`,
   {
     id: 'q-desc-06',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`정규분포의 성질 및 ` + '`scipy.stats.kurtosis`' + String.raw`의 초과 첨도(Excess Kurtosis)에 대한 설명으로 옳은 것은?`,
@@ -171,6 +177,7 @@ stat_w, p_val = stats.shapiro(data)`,
   {
     id: 'q-desc-07',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`Python ` + '`scipy.stats.norm`' + String.raw`을 이용해 표준정규분포 $N(0, 1)$에서 양측 유의수준 $\alpha = 0.05$의 상측 임계값 $z_{0.025} \approx 1.96$을 구하고, 반대로 관측된 $z = 1.96$의 누적확률을 구하는 코드의 짝으로 옳은 것은?`,
@@ -194,6 +201,7 @@ stat_w, p_val = stats.shapiro(data)`,
   {
     id: 'q-desc-08',
     topicId: 'descriptive-stats',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`다음은 $n = 8,000$명의 서비스 이용시간 데이터에 대한 기술통계 및 정규성 검정 결과표이다. 이 표에 대한 해석으로 가장 타당한 것은?`,

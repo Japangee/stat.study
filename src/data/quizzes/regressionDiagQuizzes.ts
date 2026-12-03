@@ -4,6 +4,7 @@ export const regressionDiagQuizzes: QuizQuestion[] = [
   {
     id: 'q-diag-01',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`다중회귀 모형에서 독립변수 $X_1$의 공차한계(Tolerance)가 $0.08$로 계산되었다. 이에 해당하는 분산팽창계수($\text{VIF}_1$) 값과 다중공선성 해결 방안으로 가장 옳은 것은?`,
@@ -28,6 +29,7 @@ export const regressionDiagQuizzes: QuizQuestion[] = [
   {
     id: 'q-diag-02',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '선형회귀의 잔차 진단 지표인 Durbin-Watson 통계량, 잔차 산점도, 그리고 Cook’s Distance에 대한 설명으로 옳은 것은?',
@@ -53,6 +55,7 @@ export const regressionDiagQuizzes: QuizQuestion[] = [
   {
     id: 'q-diag-03',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '4개의 범주(봄, 여름, 가을, 겨울)를 가진 계절 변수를 절편(Intercept)이 포함된 다중회귀 모형에 더미변수로 투입할 때, "더미변수 함정(Dummy Variable Trap)"과 올바른 처리 방법은?',
@@ -77,6 +80,7 @@ export const regressionDiagQuizzes: QuizQuestion[] = [
   {
     id: 'q-diag-04',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '회귀모형 비교 및 변수 선택(Forward/Backward/Stepwise)에서 R², 수정된 R²(Adj. R²), AIC, BIC의 성질로 가장 옳은 것은?',
@@ -101,6 +105,7 @@ export const regressionDiagQuizzes: QuizQuestion[] = [
   {
     id: 'q-diag-05',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`회귀분석 잔차에 대해 Breusch-Pagan 검정(` + '`het_breuschpagan`' + String.raw`)을 수행한 결과 $p = 0.004 < 0.05$가 나왔을 때, 이 결과의 의미와 적절한 대응 방법으로 옳은 것은?`,
@@ -125,6 +130,7 @@ export const regressionDiagQuizzes: QuizQuestion[] = [
   {
     id: 'q-diag-06',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 ` + '`statsmodels`' + String.raw`로 다중회귀(` + '`n = 100`' + String.raw`)의 공선성과 잔차 가정, 영향점을 종합 진단한 결과표이다. 해석으로 가장 옳은 것은?`,
@@ -173,6 +179,7 @@ cooks_d, _ = model.get_influence().cooks_distance`,
   {
     id: 'q-diag-07',
     topicId: 'regression-diagnostics-selection',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 기준범주를 ` + "'Seoul'" + String.raw`로 설정한 지역 더미 모형(` + "`ols(\"sales ~ ad_spend + C(region, Treatment('Seoul'))\", data=df)`" + String.raw`) 계수와 후보 모형 비교표이다. 해석으로 가장 옳은 것은?`,

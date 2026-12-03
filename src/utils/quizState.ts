@@ -62,3 +62,29 @@ export function clearAllWrongAnswers(state: UserStudyState): UserStudyState {
     updatedAt: new Date().toISOString(),
   };
 }
+
+export function clearWrongAnswersByIds(
+  state: UserStudyState,
+  questionIds: string[],
+): UserStudyState {
+  const idSet = new Set(questionIds);
+  const nextWrongAnswers = { ...state.wrongAnswers };
+  let changed = false;
+
+  for (const id of idSet) {
+    if (id in nextWrongAnswers) {
+      delete nextWrongAnswers[id];
+      changed = true;
+    }
+  }
+
+  if (!changed) {
+    return state;
+  }
+
+  return {
+    ...state,
+    wrongAnswers: nextWrongAnswers,
+    updatedAt: new Date().toISOString(),
+  };
+}

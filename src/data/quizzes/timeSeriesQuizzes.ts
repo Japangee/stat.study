@@ -4,6 +4,7 @@ export const timeSeriesQuizzes: QuizQuestion[] = [
   {
     id: 'q-ts-01',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '시계열 데이터의 약정상성(Weak Stationarity) 조건과 비정상 시계열의 정상화 처리에 대한 설명으로 가장 옳은 것은?',
@@ -29,6 +30,7 @@ export const timeSeriesQuizzes: QuizQuestion[] = [
   {
     id: 'q-ts-02',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`Python ` + '`statsmodels.tsa.stattools.adfuller`' + String.raw`로 ADF 단위근 검정을 수행한 결과 ` + '`p-value = 0.008`' + String.raw`이 나왔을 때의 해석으로 옳은 것은? (유의수준 $\alpha = 0.05$)`,
@@ -53,6 +55,7 @@ export const timeSeriesQuizzes: QuizQuestion[] = [
   {
     id: 'q-ts-03',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '정상화된 시계열의 자기상관함수(ACF)와 편자기상관함수(PACF) 패턴을 이용한 AR·MA·ARMA 차수 식별 기준으로 옳은 것은?',
@@ -78,6 +81,7 @@ export const timeSeriesQuizzes: QuizQuestion[] = [
   {
     id: 'q-ts-04',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '모형 `ARIMA(2, 1, 1)`의 모수 (p, d, q) 의미와 시계열 검증·잔차 진단 원칙으로 옳은 것은?',
@@ -102,6 +106,7 @@ export const timeSeriesQuizzes: QuizQuestion[] = [
   {
     id: 'q-ts-05',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`시계열 모형화 과정에서 ` + '`adfuller`' + String.raw`, ` + '`acf`' + String.raw`, ` + '`pacf`' + String.raw`를 Python으로 사용할 때의 실무 주의사항으로 옳은 것은?`,
@@ -126,6 +131,7 @@ export const timeSeriesQuizzes: QuizQuestion[] = [
   {
     id: 'q-ts-06',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 월별 매출 원시계열 ` + '`y`' + String.raw`와 1차 차분 시계열 ` + '`y_diff`' + String.raw`에 대해 ` + '`adfuller`' + String.raw`를 실행한 결과표이다. 해석으로 가장 옳은 것은?`,
@@ -166,6 +172,7 @@ stat_diff, p_diff, _, _, _, _  = adfuller(y.diff().dropna())`,
   {
     id: 'q-ts-07',
     topicId: 'time-series-basics',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'advanced',
     question: String.raw`1차 차분 시계열 ` + '`y_diff`' + String.raw`(` + '`n = 119`' + String.raw`, 95% 신뢰한계 ` + '`±0.180`' + String.raw`)의 ` + '`acf`' + String.raw`/` + '`pacf`' + String.raw` 및 적합 모형 진단 결과표를 보고 내린 해석으로 가장 옳은 것은?`,

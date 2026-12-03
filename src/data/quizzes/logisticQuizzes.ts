@@ -4,6 +4,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-01',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`어떤 이벤트의 성공 확률이 $p = 0.80$일 때의 오즈(Odds)와, 로지스틱 회귀에서 독립변수 $X_1$의 회귀계수 $\beta_1 = \ln(2) \approx 0.6931$에 대한 설명으로 옳은 것은?`,
@@ -28,6 +29,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-02',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '선형회귀(OLS)와 비교했을 때 로지스틱 회귀(Logistic Regression)의 추정 및 요약표 지표 해석으로 가장 옳은 것은?',
@@ -53,6 +55,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-03',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '전체 1,000건의 거래 중 실제 사기 거래가 10건(1%)인 불균형 데이터에서 분류 모델의 성능 평가에 대한 설명으로 가장 옳은 것은?',
@@ -78,6 +81,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-04',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: 'ROC 곡선(Receiver Operating Characteristic Curve)과 AUC(Area Under the Curve)에 대한 설명으로 옳은 것은?',
@@ -103,6 +107,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-05',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`로지스틱 회귀에서 오즈비 $\text{OR} = 0.60$으로 추정된 변수 $X$에 대한 해석과 완전 분리(Complete Separation) 현상에 대한 설명으로 옳은 것은?`,
@@ -128,6 +133,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-06',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 ` + '`statsmodels`' + String.raw` Logit 요약 결과표(` + '`n = 100`' + String.raw`, ` + '`LLR p-value = 1.52e-09`' + String.raw`, ` + '`Pseudo R-squ. = 0.2964`' + String.raw`)를 보고 내린 해석으로 가장 옳은 것은?`,
@@ -168,6 +174,7 @@ export const logisticQuizzes: QuizQuestion[] = [
   {
     id: 'q-logit-07',
     topicId: 'logistic-regression',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래는 이진 분류 모형(` + '`N = 100`' + String.raw`, 임계값 ` + '`0.5`' + String.raw`)의 혼동행렬 출력 결과이다. 이 표로부터 계산한 정밀도(Precision), 재현율(Recall), 특이도(Specificity)의 연결로 옳은 것은?`,

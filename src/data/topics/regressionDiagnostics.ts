@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const regressionDiagnosticsTopic: Topic = {
   id: 'regression-diagnostics-selection',
   order: 9,
+  subject: 'statistics',
   category: 'regression',
   title: '다중회귀 진단 및 변수 선택',
   titleEn: 'Multiple Regression Diagnostics & Variable Selection',

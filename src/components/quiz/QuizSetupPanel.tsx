@@ -1,6 +1,6 @@
 import { Play, Shuffle } from 'lucide-react';
-import { TOPICS } from '@/data';
-import type { QuizQuestionType } from '@/types/content';
+import { filterTopics } from '@/data';
+import type { QuizQuestionType, SubjectFilter } from '@/types/content';
 
 export interface QuizFilterConfig {
   topicId: string | 'all';
@@ -10,6 +10,7 @@ export interface QuizFilterConfig {
 }
 
 interface QuizSetupPanelProps {
+  subject: SubjectFilter;
   config: QuizFilterConfig;
   matchedCount: number;
   onChangeConfig: (next: QuizFilterConfig) => void;
@@ -17,20 +18,25 @@ interface QuizSetupPanelProps {
 }
 
 export function QuizSetupPanel({
+  subject,
   config,
   matchedCount,
   onChangeConfig,
   onStart,
 }: QuizSetupPanelProps) {
+  const availableTopics = filterTopics({ subject });
+  const subjectLabel =
+    subject === 'java' ? 'Java' : subject === 'statistics' ? '통계' : '전체 과목';
+
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
       <div className="space-y-5">
         <div>
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            출제 범위 및 유형 선택
+            출제 범위 및 유형 선택 ({subjectLabel})
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            단원별 핵심 이론 객관식과 Python 실행 결과표 해석 문항을 조합해 연습할 수 있습니다.
+            단원별 핵심 이론 객관식과 {subject === 'java' ? 'Java 실행결과' : '결과표·실행결과'} 해석 문항을 조합해 연습할 수 있습니다.
           </p>
         </div>
 
@@ -51,11 +57,11 @@ export function QuizSetupPanel({
               className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="all">
-                전체 단원 (Unit 01 ~ {String(TOPICS.length).padStart(2, '0')})
+                {subjectLabel} 전체 단원 ({availableTopics.length}개 단원)
               </option>
-              {TOPICS.map((topic) => (
+              {availableTopics.map((topic) => (
                 <option key={topic.id} value={topic.id}>
-                  Unit {String(topic.order).padStart(2, '0')}. {topic.title}
+                  [{topic.subject === 'java' ? 'Java' : '통계'} Unit {String(topic.order).padStart(2, '0')}] {topic.title}
                 </option>
               ))}
             </select>
@@ -70,7 +76,10 @@ export function QuizSetupPanel({
                 [
                   { value: 'all', label: '전체' },
                   { value: 'theory', label: '이론 객관식' },
-                  { value: 'output-interpretation', label: '결과표 해석' },
+                  {
+                    value: 'output-interpretation',
+                    label: subject === 'java' ? '실행결과 해석' : '결과·출력 해석',
+                  },
                 ] as const
               ).map((item) => (
                 <button

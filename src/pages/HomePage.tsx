@@ -37,15 +37,15 @@ interface SectionCard {
 const SECTION_CARDS: SectionCard[] = [
   {
     to: '/wiki',
-    title: '개념·수식 위키 & Python 치트시트',
-    subtitle: '핵심 이론, 수식 정리, scipy·statsmodels 결과표 해석 포인트',
+    title: '개념·코드 위키 & 실습 허브',
+    subtitle: '통계 이론·Python 실기와 Java 17+ 핵심 패턴·CodeSandbox 실습 미션',
     phase: `${TOPICS.length}개 단원 수록`,
     icon: BookOpen,
   },
   {
     to: '/quiz',
     title: '실전 퀴즈 & 오답노트',
-    subtitle: '이론 객관식 및 결과표 해석 문제 풀이, localStorage JSON 백업',
+    subtitle: '이론 객관식 및 결과·실행결과 해석 풀이, 과목별 오답노트 & JSON 백업',
     phase: `${QUIZZES.length}문항 · 오답노트`,
     icon: ClipboardCheck,
   },
@@ -67,13 +67,13 @@ export function HomePage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-              Statistics Certification Study Hub
+              Stat &amp; Java Certification Study Hub
             </p>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
-              통계 이론과 Python 실기를 한곳에서
+              통계 이론·Python 실기와 Java 17+ 실습을 한곳에서
             </h1>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              <MathText text="분포 이론($Z, t, \chi^2, F$), 가설검정, 회귀분석 결과표 해석부터 Python 코드 템플릿까지 시험 대비 핵심 내용을 빠르게 복습할 수 있는 정적 학습 허브입니다." />
+              <MathText text="분포 이론($Z, t, \chi^2, F$)·가설검정·회귀분석부터 Java 17+ 메모리 구조·`record`/`sealed`·예외 처리 및 CodeSandbox 코드 실습까지 한 번에 학습하는 정적 학습 허브입니다." />
             </p>
           </div>
 

@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const estimationCiTopic: Topic = {
   id: 'estimation-ci',
   order: 2,
+  subject: 'statistics',
   category: 'estimation',
   title: '추정과 신뢰구간',
   titleEn: 'Sampling Distribution, CLT & Confidence Intervals',

@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const categoricalChiSquareTopic: Topic = {
   id: 'categorical-chi-square',
   order: 6,
+  subject: 'statistics',
   category: 'categorical',
   title: '범주형 자료 분석 (카이제곱 & Fisher 정확검정)',
   titleEn: "Categorical Data Analysis: Chi-Square & Fisher's Exact Test",

@@ -4,6 +4,7 @@ export const nonparametricQuizzes: QuizQuestion[] = [
   {
     id: 'q-nonparam-01',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: String.raw`표본 크기 $n = 35$인 데이터에 대해 정규성 검정(` + '`stats.shapiro`' + String.raw`)과 등분산성 검정(` + '`stats.levene`' + String.raw`)을 수행했을 때, 모수 검정(Student $t$-검정)을 적용하기 위한 조건으로 옳은 것은?`,
@@ -28,6 +29,7 @@ export const nonparametricQuizzes: QuizQuestion[] = [
   {
     id: 'q-nonparam-02',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: String.raw`등분산성 검정인 ` + '`scipy.stats.levene`' + String.raw`과 ` + '`scipy.stats.bartlett`' + String.raw`의 차이에 대한 설명으로 가장 옳은 것은?`,
@@ -52,6 +54,7 @@ export const nonparametricQuizzes: QuizQuestion[] = [
   {
     id: 'q-nonparam-03',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'basic',
     question: '모수 검정의 가정이 위배되었을 때 대응하는 비모수 검정 및 `scipy.stats` 함수 연결이 **모두** 올바른 것은?',
@@ -76,6 +79,7 @@ export const nonparametricQuizzes: QuizQuestion[] = [
   {
     id: 'q-nonparam-04',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: '비모수 검정(Kruskal-Wallis H, Mann-Whitney U, Wilcoxon 부호순위)의 성질과 한계에 대한 설명으로 가장 옳은 것은?',
@@ -101,6 +105,7 @@ export const nonparametricQuizzes: QuizQuestion[] = [
   {
     id: 'q-nonparam-05',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'theory',
     difficulty: 'intermediate',
     question: 'Mann-Whitney U 검정과 Spearman 순위상관계수(ρ_s)에 대한 설명으로 옳은 것은?',
@@ -126,6 +131,7 @@ export const nonparametricQuizzes: QuizQuestion[] = [
   {
     id: 'q-nonparam-06',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: '아래는 이상치가 포함된 두 독립 집단(A, B, 각 n=6)에 대한 사전 가정 검정 및 평균/위치 비교 결과표이다. 유의수준 α = 0.05에서 가장 타당한 해석은?',
@@ -176,6 +182,7 @@ u_s, p_mwu    = stats.mannwhitneyu(grp_a, grp_b)`,
   {
     id: 'q-nonparam-07',
     topicId: 'normality-nonparametric',
+    subject: 'statistics',
     type: 'output-interpretation',
     difficulty: 'intermediate',
     question: String.raw`아래 ` + '`scipy.stats`' + String.raw` 비모수 검정 실행 결과표를 보고 내릴 수 있는 해석으로 옳지 **않은** 것은? (유의수준 $\alpha = 0.05$)`,

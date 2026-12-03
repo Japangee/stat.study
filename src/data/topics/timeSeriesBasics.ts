@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const timeSeriesBasicsTopic: Topic = {
   id: 'time-series-basics',
   order: 14,
+  subject: 'statistics',
   category: 'timeseries',
   title: '시계열 분석 기초 (정상성 · ADF · ARIMA)',
   titleEn: 'Time Series Basics: Stationarity, ADF Test & ARIMA',

@@ -3,6 +3,7 @@ import type { Topic } from '@/types/content';
 export const groupMeanComparisonTopic: Topic = {
   id: 'group-mean-comparison',
   order: 4,
+  subject: 'statistics',
   category: 'comparison',
   title: '집단 간 평균 비교 (t-검정 & ANOVA)',
   titleEn: 't-tests & One-way ANOVA',

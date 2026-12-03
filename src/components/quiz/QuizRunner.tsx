@@ -112,8 +112,21 @@ export function QuizRunner({
 
       <article className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-md bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:bg-sky-950/70 dark:text-sky-300">
-            {currentQuestion.type === 'theory' ? '이론 객관식' : 'Python 결과표 해석'}
+          <span
+            className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
+              currentQuestion.subject === 'java'
+                ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                : 'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300'
+            }`}
+          >
+            {currentQuestion.subject === 'java' ? 'Java' : '통계'}
+          </span>
+          <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            {currentQuestion.type === 'theory'
+              ? '이론 객관식'
+              : currentQuestion.subject === 'java'
+                ? 'Java 실행결과 해석'
+                : 'Python 결과표 해석'}
           </span>
           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             {DIFFICULTY_LABEL[currentQuestion.difficulty]}
@@ -133,7 +146,11 @@ export function QuizRunner({
         </h2>
 
         {currentQuestion.codeSnippet && (
-          <CodeBlock title="Python 실행 코드" language="python" code={currentQuestion.codeSnippet} />
+          <CodeBlock
+            title={currentQuestion.subject === 'java' ? 'Java 실행 코드' : 'Python 실행 코드'}
+            language={currentQuestion.subject === 'java' ? 'java' : 'python'}
+            code={currentQuestion.codeSnippet}
+          />
         )}
 
         {currentQuestion.resultTable && (
