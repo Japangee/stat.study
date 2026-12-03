@@ -13,8 +13,8 @@ import { FLOWCHART_NODES, FLOWCHART_ROOT_ID } from '@/data/flowchart';
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 describe('content data integrity', () => {
-  it('contains at least 8 topics with unique kebab-case IDs and sequential orders', () => {
-    expect(TOPICS.length).toBeGreaterThanOrEqual(8);
+  it('contains at least 12 topics with unique kebab-case IDs and sequential orders', () => {
+    expect(TOPICS.length).toBeGreaterThanOrEqual(12);
 
     const topicIds = new Set<string>();
     const orders = new Set<number>();
@@ -113,7 +113,7 @@ describe('content data integrity', () => {
   });
 
   it('contains valid 5-option quizzes with 1:1 optionExplanations, valid topicId references, and KaTeX formulas', () => {
-    expect(QUIZZES.length).toBeGreaterThanOrEqual(45);
+    expect(QUIZZES.length).toBeGreaterThanOrEqual(80);
 
     const quizIds = new Set<string>();
     const quizTableIds = new Set<string>();
@@ -172,6 +172,14 @@ describe('content data integrity', () => {
     expect(filterTopics({ category: 'all' })).toHaveLength(TOPICS.length);
     expect(filterTopics({ category: 'regression' }).map((t) => t.id)).toEqual([
       'correlation-regression',
+      'regression-diagnostics-selection',
+    ]);
+    expect(filterTopics({ category: 'classification' }).map((t) => t.id)).toEqual([
+      'logistic-regression',
+    ]);
+    expect(filterTopics({ category: 'probability' }).map((t) => t.id)).toEqual([
+      'probability-distributions',
+      'conditional-probability-bayes',
     ]);
     expect(filterTopics({ category: 'categorical' }).map((t) => t.id)).toEqual([
       'categorical-chi-square',
@@ -187,7 +195,7 @@ describe('content data integrity', () => {
     );
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
 
-    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(16);
+    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(24);
   });
 
   it('validates hypothesis test flowchart graph references, acyclicity, and topic links', () => {

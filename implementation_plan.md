@@ -34,14 +34,15 @@
   6. **범주형 자료 분석 (카이제곱 검정):** 적합도·독립성·동질성 검정, 기대빈도 5 미만 조건과 피셔 정확검정(Fisher's exact test) (`scipy.stats.chisquare`, `chi2_contingency`, `fisher_exact`)
   7. **정규성·등분산성 검정 및 비모수 통계:** Shapiro-Wilk, Levene vs Bartlett 검정, 모수 vs 비모수 대응표(t-검정 vs Mann-Whitney U / 대응표본 t vs Wilcoxon 부호순위 / ANOVA vs Kruskal-Wallis / Pearson vs Spearman) (`scipy.stats` 비모수 함수군)
   8. **분산분석(ANOVA) 심화 및 사후검정:** 이원배치 분산분석(Two-way ANOVA), 주효과와 교호작용(Interaction) 해석, 다중비교 문제(FWER 팽창)와 Tukey HSD · Bonferroni 사후검정 (`statsmodels` `anova_lm`, `pairwise_tukeyhsd`, `multipletests`)
-- **커리큘럼 확장 2차 이후 (9 ~ 15단원 예정):**
-  9. **회귀모형 진단과 변수선택·정규화:** 잔차 패턴·영향점(Cook's D), 단계적 선택법(Stepwise), Ridge/Lasso 정규화
-  10. **로지스틱 회귀와 분류 성능 지표:** 오즈비(Odds Ratio), 로그오즈(Logit), 혼동행렬, ROC-AUC, Log-loss (`statsmodels.Logit`, `sklearn.metrics`)
-  11. **표본추출과 실험계획법(DOE):** 단순·층화·집락·계통추출, 무작위화·블록설계·반복측정 ANOVA
-  12. **확률분포 심화와 베이지안 추론 기초:** 이항·포아송·지수·기하분포의 성질, 조건부확률과 베이즈 정리, 사전·사후분포
-  13. **다변량 분석 (차원축소·군집화):** 주성분분석(PCA) 스크리 도표·설명분산비율, 요인분석, K-means 및 계층적 군집분석
-  14. **시계열 분석 기초:** 정상성(ADF 검정), 차분, 자기상관(ACF/PACF), ARIMA 및 지수평활법
-  15. **재표집 추론과 다중가설 보정:** 부트스트랩(Bootstrap) 신뢰구간, 순열검정(Permutation Test), FDR(Benjamini-Hochberg) 보정
+- **커리큘럼 확장 2차 (9 ~ 12단원 구현):**
+  9. **다중회귀 진단 및 변수 선택:** 다중공선성(VIF·공차한계), 잔차 분석(정규성·등분산성·독립성·Durbin-Watson), 더미변수 인코딩(기준범주 함정), $R^2$ vs $\text{Adj. } R^2$ vs AIC·BIC (`statsmodels` `variance_inflation_factor`, `durbin_watson`, `het_breuschpagan`)
+  10. **로지스틱 회귀분석:** 오즈(Odds)·오즈비($e^{\beta}$), 로그 오즈(Logit), 우도비 검정(LLR p-value), 의사결정계수(Pseudo $R^2$), 혼동행렬(Precision·Recall·Specificity)·ROC-AUC (`statsmodels.formula.api.logit`)
+  11. **주요 이산·연속 확률분포:** 이항·포아송·기하·초기하 & 균등·지수·감마·베타 분포 성립 조건, 기댓값·분산, 무기억성, 분포 간 근사 조건 (`scipy.stats` `pmf`/`pdf`/`cdf`/`ppf`/`rvs`)
+  12. **조건부 확률과 베이즈 정리:** 조건부 확률, 독립사건 vs 배반사건, 전확률 공식, 베이즈 업데이트, 진단검사 양성예측도(민감도·특이도·유병률 효과) (`pandas.crosstab`)
+- **커리큘럼 확장 3차 이후 (13 ~ 15단원 예정):**
+  13. **표본추출과 실험계획법(DOE):** 단순·층화·집락·계통추출, 무작위화·블록설계·반복측정 ANOVA
+  14. **다변량 분석 (차원축소·군집화):** 주성분분석(PCA) 스크리 도표·설명분산비율, 요인분석, K-means 및 계층적 군집분석
+  15. **시계열 분석 & 재표집 추론:** 정상성(ADF)·ACF/PACF·ARIMA, 부트스트랩·순열검정·FDR(Benjamini-Hochberg) 보정
 
 ### 후속 기능 확장 범위 (Phase 5 ~ Phase 6)
 - **Phase 5: 학습 진도 트래커 & 개인 메모**

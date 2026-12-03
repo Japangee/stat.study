@@ -1,20 +1,28 @@
 import type { QuizQuestion, QuizQuestionType, Topic, TopicCategory } from '@/types/content';
 import { anovaAdvancedQuizzes } from './quizzes/anovaAdvancedQuizzes';
+import { bayesQuizzes } from './quizzes/bayesQuizzes';
 import { categoricalQuizzes } from './quizzes/categoricalQuizzes';
 import { comparisonQuizzes } from './quizzes/comparisonQuizzes';
 import { descriptiveQuizzes } from './quizzes/descriptiveQuizzes';
 import { estimationQuizzes } from './quizzes/estimationQuizzes';
 import { hypothesisQuizzes } from './quizzes/hypothesisQuizzes';
+import { logisticQuizzes } from './quizzes/logisticQuizzes';
 import { nonparametricQuizzes } from './quizzes/nonparametricQuizzes';
+import { probabilityDistQuizzes } from './quizzes/probabilityDistQuizzes';
+import { regressionDiagQuizzes } from './quizzes/regressionDiagQuizzes';
 import { regressionQuizzes } from './quizzes/regressionQuizzes';
 import { anovaAdvancedPosthocTopic } from './topics/anovaAdvancedPosthoc';
 import { categoricalChiSquareTopic } from './topics/categoricalChiSquare';
+import { conditionalProbabilityBayesTopic } from './topics/conditionalProbabilityBayes';
 import { correlationRegressionTopic } from './topics/correlationRegression';
 import { descriptiveStatsTopic } from './topics/descriptiveStats';
 import { estimationCiTopic } from './topics/estimationCi';
 import { groupMeanComparisonTopic } from './topics/groupMeanComparison';
 import { hypothesisTestingTopic } from './topics/hypothesisTesting';
+import { logisticRegressionTopic } from './topics/logisticRegression';
 import { normalityNonparametricTopic } from './topics/normalityNonparametric';
+import { probabilityDistributionsTopic } from './topics/probabilityDistributions';
+import { regressionDiagnosticsTopic } from './topics/regressionDiagnostics';
 
 export interface TopicCategoryMeta {
   id: TopicCategory;
@@ -50,9 +58,15 @@ export const TOPIC_CATEGORIES: TopicCategoryMeta[] = [
   },
   {
     id: 'regression',
-    label: '상관·선형회귀',
-    labelEn: 'Correlation & Regression',
-    description: 'Pearson/Spearman, OLS 결과표, VIF',
+    label: '상관·선형회귀·진단',
+    labelEn: 'Correlation, OLS & Diagnostics',
+    description: 'Pearson/Spearman, OLS 결과표, VIF, 잔차진단·변수선택',
+  },
+  {
+    id: 'classification',
+    label: '로지스틱·분류',
+    labelEn: 'Logistic & Classification',
+    description: '오즈비, Logit, LLR/Pseudo R², 혼동행렬·ROC-AUC',
   },
   {
     id: 'categorical',
@@ -66,6 +80,12 @@ export const TOPIC_CATEGORIES: TopicCategoryMeta[] = [
     labelEn: 'Assumptions & Nonparametric',
     description: 'Shapiro/Levene, Mann-Whitney, Wilcoxon, Kruskal',
   },
+  {
+    id: 'probability',
+    label: '확률분포·베이즈',
+    labelEn: 'Probability & Bayes',
+    description: '이산·연속 확률분포, 조건부 확률, 베이즈 정리',
+  },
 ];
 
 export const TOPICS: Topic[] = [
@@ -77,6 +97,10 @@ export const TOPICS: Topic[] = [
   categoricalChiSquareTopic,
   normalityNonparametricTopic,
   anovaAdvancedPosthocTopic,
+  regressionDiagnosticsTopic,
+  logisticRegressionTopic,
+  probabilityDistributionsTopic,
+  conditionalProbabilityBayesTopic,
 ].sort((a, b) => a.order - b.order);
 
 export const QUIZZES: QuizQuestion[] = [
@@ -88,6 +112,10 @@ export const QUIZZES: QuizQuestion[] = [
   ...categoricalQuizzes,
   ...nonparametricQuizzes,
   ...anovaAdvancedQuizzes,
+  ...regressionDiagQuizzes,
+  ...logisticQuizzes,
+  ...probabilityDistQuizzes,
+  ...bayesQuizzes,
 ];
 
 export function getTopicById(topicId: string): Topic | undefined {
