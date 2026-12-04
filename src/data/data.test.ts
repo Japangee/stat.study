@@ -20,7 +20,7 @@ describe('content data integrity', () => {
     const javaTopics = filterTopics({ subject: 'java' });
 
     expect(statTopics.length).toBeGreaterThanOrEqual(15);
-    expect(javaTopics.length).toBeGreaterThanOrEqual(6);
+    expect(javaTopics.length).toBeGreaterThanOrEqual(10);
     expect(TOPICS.length).toBe(statTopics.length + javaTopics.length);
 
     const topicIds = new Set<string>();
@@ -160,8 +160,8 @@ describe('content data integrity', () => {
   });
 
   it('contains valid 5-option quizzes with 1:1 optionExplanations, valid topicId & subject references, and KaTeX formulas', () => {
-    expect(QUIZZES.length).toBeGreaterThanOrEqual(155);
-    expect(filterQuizzes({ subject: 'java' }).length).toBeGreaterThanOrEqual(48);
+    expect(QUIZZES.length).toBeGreaterThanOrEqual(185);
+    expect(filterQuizzes({ subject: 'java' }).length).toBeGreaterThanOrEqual(80);
 
     const quizIds = new Set<string>();
     const quizTableIds = new Set<string>();
@@ -227,6 +227,10 @@ describe('content data integrity', () => {
       'java-collections-hashmap',
       'java-generics-erasure',
       'java-lambda-stream',
+      'java-multithreading-sync',
+      'java-concurrent-async',
+      'java-jvm-gc',
+      'java-spring-core-tx',
     ]);
     expect(filterTopics({ category: 'java-memory' }).map((t) => t.id)).toEqual([
       'java-types-memory',
@@ -245,6 +249,16 @@ describe('content data integrity', () => {
     ]);
     expect(filterTopics({ category: 'java-stream' }).map((t) => t.id)).toEqual([
       'java-lambda-stream',
+    ]);
+    expect(filterTopics({ category: 'java-concurrency' }).map((t) => t.id)).toEqual([
+      'java-multithreading-sync',
+      'java-concurrent-async',
+    ]);
+    expect(filterTopics({ category: 'java-jvm' }).map((t) => t.id)).toEqual([
+      'java-jvm-gc',
+    ]);
+    expect(filterTopics({ category: 'java-spring' }).map((t) => t.id)).toEqual([
+      'java-spring-core-tx',
     ]);
     expect(filterTopics({ category: 'regression' }).map((t) => t.id)).toEqual([
       'correlation-regression',
@@ -284,9 +298,12 @@ describe('content data integrity', () => {
     expect(filterTopics({ query: 'PECS' }).map((t) => t.id)).toContain(
       'java-generics-erasure',
     );
+    expect(filterTopics({ query: 'Self-Invocation' }).map((t) => t.id)).toContain(
+      'java-spring-core-tx',
+    );
     expect(filterTopics({ query: '존재하지않는키워드xyz' })).toHaveLength(0);
 
-    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(42);
+    expect(filterQuizzes({ type: 'output-interpretation' }).length).toBeGreaterThanOrEqual(50);
   });
 
   it('validates hypothesis test flowchart graph references, acyclicity, and topic links', () => {

@@ -20,7 +20,10 @@ export type TopicCategory =
   | 'java-exception'
   | 'java-collections'
   | 'java-generics'
-  | 'java-stream';
+  | 'java-stream'
+  | 'java-concurrency'
+  | 'java-jvm'
+  | 'java-spring';
 
 export type PythonLibrary =
   | 'scipy'
@@ -30,7 +33,15 @@ export type PythonLibrary =
   | 'pingouin'
   | 'sklearn';
 
-export type JavaLibrary = 'java-core' | 'java-17' | 'java-io' | 'java-collections' | 'java-stream';
+export type JavaLibrary =
+  | 'java-core'
+  | 'java-17'
+  | 'java-io'
+  | 'java-collections'
+  | 'java-stream'
+  | 'java-concurrent'
+  | 'java-jvm'
+  | 'spring-core';
 
 export type CodeLibrary = PythonLibrary | JavaLibrary;
 
