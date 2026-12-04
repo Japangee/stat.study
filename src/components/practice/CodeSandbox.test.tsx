@@ -8,7 +8,7 @@ import { filterTopics } from '@/data';
 describe('Java Track 1 CodeSandbox & JavaCodeTab rendering', () => {
   it('renders JavaCodeTab and CodeSandbox cleanly for all Java topics', () => {
     const javaTopics = filterTopics({ subject: 'java' });
-    expect(javaTopics.length).toBeGreaterThanOrEqual(3);
+    expect(javaTopics.length).toBeGreaterThanOrEqual(6);
 
     for (const topic of javaTopics) {
       if (topic.java) {
