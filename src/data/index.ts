@@ -14,10 +14,14 @@ import { descriptiveQuizzes } from './quizzes/descriptiveQuizzes';
 import { estimationQuizzes } from './quizzes/estimationQuizzes';
 import { hypothesisQuizzes } from './quizzes/hypothesisQuizzes';
 import { javaCollectionsQuizzes } from './quizzes/javaCollectionsQuizzes';
+import { javaConcurrentQuizzes } from './quizzes/javaConcurrentQuizzes';
 import { javaExceptionQuizzes } from './quizzes/javaExceptionQuizzes';
 import { javaGenericsQuizzes } from './quizzes/javaGenericsQuizzes';
+import { javaJvmQuizzes } from './quizzes/javaJvmQuizzes';
 import { javaMemoryQuizzes } from './quizzes/javaMemoryQuizzes';
+import { javaMultithreadingQuizzes } from './quizzes/javaMultithreadingQuizzes';
 import { javaOopQuizzes } from './quizzes/javaOopQuizzes';
+import { javaSpringQuizzes } from './quizzes/javaSpringQuizzes';
 import { javaStreamQuizzes } from './quizzes/javaStreamQuizzes';
 import { logisticQuizzes } from './quizzes/logisticQuizzes';
 import { multivariateQuizzes } from './quizzes/multivariateQuizzes';
@@ -36,10 +40,14 @@ import { estimationCiTopic } from './topics/estimationCi';
 import { groupMeanComparisonTopic } from './topics/groupMeanComparison';
 import { hypothesisTestingTopic } from './topics/hypothesisTesting';
 import { javaCollectionsHashMapTopic } from './topics/javaCollectionsHashMap';
+import { javaConcurrentAsyncTopic } from './topics/javaConcurrentAsync';
 import { javaExceptionsResourcesTopic } from './topics/javaExceptionsResources';
 import { javaGenericsErasureTopic } from './topics/javaGenericsErasure';
+import { javaJvmGcTopic } from './topics/javaJvmGc';
 import { javaLambdaStreamTopic } from './topics/javaLambdaStream';
+import { javaMultithreadingSyncTopic } from './topics/javaMultithreadingSync';
 import { javaOopModern17Topic } from './topics/javaOopModern17';
+import { javaSpringCoreTxTopic } from './topics/javaSpringCoreTx';
 import { javaTypesMemoryTopic } from './topics/javaTypesMemory';
 import { logisticRegressionTopic } from './topics/logisticRegression';
 import { multivariatePcaClusteringTopic } from './topics/multivariatePcaClustering';
@@ -184,6 +192,27 @@ export const TOPIC_CATEGORIES: TopicCategoryMeta[] = [
     labelEn: 'Lambda, Stream & Optional',
     description: '지연 연산, orElse vs orElseGet, 병렬 스트림',
   },
+  {
+    id: 'java-concurrency',
+    subject: 'java',
+    label: 'Java 동시성·비동기',
+    labelEn: 'Concurrency & CompletableFuture',
+    description: 'volatile·synchronized·데드락, ExecutorService·ConcurrentHashMap',
+  },
+  {
+    id: 'java-jvm',
+    subject: 'java',
+    label: 'JVM·GC 아키텍처',
+    labelEn: 'JVM Internals & GC',
+    description: 'ClassLoader, Metaspace, G1GC·ZGC, WeakHashMap·메모리 누수',
+  },
+  {
+    id: 'java-spring',
+    subject: 'java',
+    label: 'Spring 핵심·트랜잭션',
+    labelEn: 'Spring Core & @Transactional',
+    description: 'IoC/DI, Singleton, AOP Self-Invocation, 전파·롤백',
+  },
 ];
 
 const SUBJECT_SORT_ORDER: Record<Subject, number> = {
@@ -213,6 +242,10 @@ export const TOPICS: Topic[] = [
   javaCollectionsHashMapTopic,
   javaGenericsErasureTopic,
   javaLambdaStreamTopic,
+  javaMultithreadingSyncTopic,
+  javaConcurrentAsyncTopic,
+  javaJvmGcTopic,
+  javaSpringCoreTxTopic,
 ].sort((a, b) => {
   const subjectDiff = SUBJECT_SORT_ORDER[a.subject] - SUBJECT_SORT_ORDER[b.subject];
   return subjectDiff !== 0 ? subjectDiff : a.order - b.order;
@@ -240,6 +273,10 @@ export const QUIZZES: QuizQuestion[] = [
   ...javaCollectionsQuizzes,
   ...javaGenericsQuizzes,
   ...javaStreamQuizzes,
+  ...javaMultithreadingQuizzes,
+  ...javaConcurrentQuizzes,
+  ...javaJvmQuizzes,
+  ...javaSpringQuizzes,
 ];
 
 export function getTopicById(topicId: string): Topic | undefined {

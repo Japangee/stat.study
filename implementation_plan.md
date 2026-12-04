@@ -57,6 +57,11 @@
   4. **컬렉션 프레임워크 내부 동작:** `ArrayList` vs `LinkedList`, `HashMap` 해시 충돌·트리화(`TREEIFY_THRESHOLD=8`, `MIN_TREEIFY_CAPACITY=64`), `equals`/`hashCode` 규약과 가변 키 함정, `ConcurrentModificationException`
   5. **제네릭과 타입 소거:** 제네릭 불공변성 vs 배열 공변성, 와일드카드 `PECS`(`? extends` / `? super`), Type Erasure 한계(`new T()`, `instanceof`, 오버로딩 충돌)
   6. **람다, 함수형 인터페이스와 Stream API:** 4대 함수형 인터페이스, `effectively final`, 지연 연산 & Short-circuit, `Optional.orElse` vs `orElseGet`, `toList()` vs `Collectors.toList()`, 병렬 스트림 함정
+- **Java Track 3~4 (확장 단원 7 ~ 10단원):**
+  7. **멀티스레딩과 동기화 기초:** Thread 생명주기(6상태), `synchronized` 모니터 락, `volatile` 가시성 vs 원자성 한계(`AtomicInteger`), 데드락 4대 조건과 락 순서 통일
+  8. **`java.util.concurrent`와 비동기 프로그래밍:** `ExecutorService` 스레드 풀·종료, `ConcurrentHashMap`(CAS + 버킷 락, `null` 불허, `computeIfAbsent`), `CompletableFuture`(`thenApply` vs `thenCompose` vs `thenCombine`, `exceptionally`/`handle`)
+  9. **JVM 아키텍처와 가비지 컬렉션:** ClassLoader 위임 모델, Runtime Data Areas(Heap, Metaspace, Stack), GC Reachability, G1GC vs ZGC, 메모리 누수(`static` 컬렉션·`ThreadLocal`, `WeakHashMap`)
+  10. **Spring 핵심 원리와 트랜잭션:** IoC/DI(생성자 주입), Bean 스코프(Singleton 무상태성 vs Prototype), AOP 프록시(JDK vs CGLIB) Self-Invocation 한계, `@Transactional` 전파(`REQUIRED` vs `REQUIRES_NEW`)·롤백 규칙·격리 수준
 
 ### 후속 기능 확장 범위 (Phase 5 ~ Phase 6)
 - **Phase 5: 학습 진도 트래커 & 개인 메모**
